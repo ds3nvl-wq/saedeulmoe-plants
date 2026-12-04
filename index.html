@@ -19,7 +19,7 @@ a,button,input,select{transition:color 150ms,background-color 150ms,border-color
 .top{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;min-height:56px}
 .top a.brand{color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem}
 .top nav.dt{display:none}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(4,1fr);z-index:5}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(5,1fr);z-index:5}
 .tabs a{min-height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--sub);font-size:.95rem;font-weight:600;padding:4px}
 .tabs a[aria-current=page]{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
 main{max-width:1120px;margin:0 auto;padding:24px 16px}
@@ -62,7 +62,21 @@ details{margin:8px 0}summary{cursor:pointer;min-height:48px;display:flex;align-i
 .empty{padding:32px 0;color:var(--sub)}
 footer{max-width:1120px;margin:0 auto;padding:16px;color:var(--sub);font-size:15px;border-top:1px solid var(--ln)}
 .sec{margin-top:32px}
+.front{position:relative;border-radius:8px;overflow:hidden;background:var(--ln)}
+.front img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
+.front .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(18,28,22,.78);color:#fff;padding:20px 16px}
+.front h1{color:#fff;margin:0 0 4px;font-size:28px}
+.front p{margin:0 0 14px}
+.btn-acc{display:inline-flex;align-items:center;min-height:48px;padding:6px 22px;background:var(--acc);color:#fff;border-radius:8px;text-decoration:none;font-weight:700}
+.btn-acc:hover{background:#8a3f00}
+.btn-acc:focus-visible{outline-color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.stats a,.stats div{flex:1 1 140px;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--tx)}
+.stats a:hover{border-color:var(--pri)}
+.stats b{display:block;font-size:20px;color:var(--pri)}
+.credit{font-size:15px;color:var(--sub);margin:8px 0 0}
 @media(min-width:768px){
+.front img{aspect-ratio:16/8}.front h1{font-size:36px}.front .cap{padding:28px 32px}
 body{padding-bottom:0}.tabs{display:none}
 .top nav.dt{display:flex;gap:4px}
 .top nav.dt a{color:#fff;text-decoration:none;min-height:48px;display:flex;align-items:center;padding:0 14px;border-radius:8px}
@@ -88,7 +102,7 @@ h1{font-size:36px}
 </footer>
 <nav class="tabs" aria-label="하단 메뉴" id="tabs"></nav>
 <script>
-const NAV=[["#/","홈"],["#/find","찾기"],["#/book","도감"],["#/season","계절"]];
+const NAV=[["#/","처음"],["#/home","오늘"],["#/find","찾기"],["#/book","도감"],["#/season","계절"]];
 const SEASONS=["봄","여름","가을","겨울"];
 let P=[];const A=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -103,6 +117,14 @@ function nav(h){
   document.getElementById("dtnav").innerHTML=mk();document.getElementById("tabs").innerHTML=mk()}
 function setView(html,title){A.innerHTML=`<div class="fade">${html}</div>`;document.title=(title?title+" · ":"")+"새들뫼휴먼시아 식물도감";scrollTo(0,0);A.focus({preventScroll:true})}
 
+function front(){
+  const day=Math.floor(Date.now()/864e5);const t=P[day%P.length];const cs=curSeason();
+  setView(`<section class="front"><img src="photos/complex.jpg" alt="새들뫼휴먼시아 아파트 단지 전경"><div class="cap"><h1>새들뫼휴먼시아 식물도감</h1><p>우리 단지에서 만나는 나무와 꽃을 사진으로 찾아보세요.</p><a class="btn-acc" href="#/book">식물 둘러보기</a></div></section>
+  <p class="credit">대전 동구 대동 · 새들뫼휴먼시아</p>
+  <div class="stats"><div><b>${P.length}종</b>수록한 식물</div><a href="#/season?s=${cs}"><b>${cs}</b>지금 볼 수 있는 식물 보기</a><a href="#/find"><b>찾기</b>이름·꽃 색으로 찾기</a></div>
+  <h2>오늘의 식물</h2>
+  <a class="hero" href="#/plant/${t.id}"><img src="${t.photo}" alt="${esc(t.name)} 사진"><div class="b"><div class="t">${esc(t.name)} <span class="sci">${esc(t.sci)}</span></div><p style="margin:4px 0">${esc(t.summary)}</p><p style="margin:0;color:var(--sub)">개화시기 ${esc(t.bloom)}</p></div></a>`);
+}
 function home(){
   const day=Math.floor(Date.now()/864e5);const t=P[day%P.length];const cs=curSeason();
   const now=P.filter(p=>p.seasons.includes(cs));const recent=P.slice(-4).reverse();
@@ -162,9 +184,9 @@ function plant(id){
 
 function route(){
   const raw=location.hash||"#/";const [path,qs]=raw.split("?");const params=new URLSearchParams(qs||"");
-  nav(path==="#/find"||path==="#/book"||path==="#/season"?path:path.startsWith("#/plant/")?"#/book":"#/");
+  nav(["#/find","#/book","#/season","#/home"].includes(path)?path:path.startsWith("#/plant/")?"#/book":"#/");
   if(path.startsWith("#/plant/"))plant(decodeURIComponent(path.slice(8)));
-  else if(path==="#/find")find(params);else if(path==="#/book")book(params);else if(path==="#/season")season(params);else home();
+  else if(path==="#/find")find(params);else if(path==="#/book")book(params);else if(path==="#/season")season(params);else if(path==="#/home")home();else front();
 }
 addEventListener("hashchange",route);
 fetch("plants.json").then(r=>r.json()).then(d=>{P=d;route()}).catch(()=>{A.innerHTML="<p class='empty'>자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>"});
