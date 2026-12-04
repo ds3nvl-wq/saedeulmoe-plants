@@ -1,41 +1,173 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>새들뫼휴먼시아 식물 도감</title>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새들뫼휴먼시아 식물도감</title>
+<meta name="description" content="새들뫼휴먼시아 단지에서 만나는 식물을 사진으로 찾아보는 식물도감">
 <style>
-:root{--g:#1f5f3a;--bg:#f4f8f2;--c:#fff;--t:#17231b}
-*{box-sizing:border-box}body{margin:0;font:18px/1.6 system-ui,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--t)}
-header{background:var(--g);color:#fff;padding:20px 16px}h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0;opacity:.9}
-main{max-width:900px;margin:0 auto;padding:16px}
-input{width:100%;font:inherit;padding:12px 14px;border:2px solid #9bb8a4;border-radius:10px}
-.f{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.f button{font:inherit;padding:8px 16px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:99px;cursor:pointer}
-.f button.on{background:var(--g);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:var(--c);border-radius:14px;overflow:hidden;box-shadow:0 1px 4px #0002;cursor:pointer;border:0;text-align:left;font:inherit;padding:0}
-.ph{position:relative;overflow:hidden;height:120px;display:flex;align-items:center;justify-content:center;font-size:56px;background:#dcebd9}
-.b{padding:12px 14px}.b h2{margin:0;font-size:1.2rem}.sci{font-style:italic;color:#4a6552;font-size:.9rem}
-.tag{display:inline-block;font-size:.8rem;background:#e6f0e3;border-radius:6px;padding:1px 8px;margin:4px 4px 0 0}
-.warn{background:#fff3cd;border-left:6px solid #e0a800;padding:10px 12px;border-radius:6px;margin:12px 0}
-.back{font:inherit;background:none;border:0;color:var(--g);text-decoration:underline;cursor:pointer;padding:0;margin-bottom:10px}
-.d{background:#fff;border-radius:14px;padding:16px}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.d .ph{height:180px;border-radius:10px;font-size:90px}
-footer{max-width:900px;margin:0 auto;padding:16px;font-size:.9rem;color:#4a6552}
-.empty{padding:30px;text-align:center}
-</style></head><body>
-<header><h1>🌿 새들뫼휴먼시아 식물 도감</h1><p>우리 단지 주변 식물을 찾아보세요 <small>(12종)</small></p></header>
-<main id="app"></main>
-<footer>※ 식용·약용 목적으로 따라 하지 마세요. 식물 이름이 확실하지 않은 종은 "추정"으로 표시합니다. 사진은 직접 촬영했습니다. 설명은 일반 자료를 바탕으로 한 안내이며 계속 보완합니다.</footer>
+:root{--bg:#F7F8F4;--sf:#fff;--tx:#1C2420;--sub:#4A554F;--pri:#1F5A3A;--acc:#A64B00;--ln:#D5DAD2;
+--spring:#B3366B;--summer:#1F5A3A;--autumn:#A64B00;--winter:#3B5B7A}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--tx);line-height:1.7;
+font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;padding-bottom:72px}
+a{color:var(--pri)}
+a,button,input,select{transition:color 150ms,background-color 150ms,border-color 150ms}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.top :focus-visible,.pbtn:focus-visible{outline-color:#fff}
+.top{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;min-height:56px}
+.top a.brand{color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem}
+.top nav.dt{display:none}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(4,1fr);z-index:5}
+.tabs a{min-height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--sub);font-size:.95rem;font-weight:600;padding:4px}
+.tabs a[aria-current=page]{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
+main{max-width:1120px;margin:0 auto;padding:24px 16px}
+h1{font-size:28px;line-height:1.3;margin:0 0 8px;color:var(--pri)}
+h2{font-size:20px;margin:32px 0 12px;color:var(--pri)}
+.lead{color:var(--sub);margin:0 0 16px;font-size:15px}
+.sci{font-style:italic;color:var(--sub);font-size:15px}
+.fade{animation:f 200ms}
+@keyframes f{from{opacity:0}to{opacity:1}}
+label{display:block;font-weight:700;margin-bottom:4px}
+input[type=search],select{width:100%;min-height:48px;font:inherit;border:1px solid var(--ln);border-radius:8px;padding:8px 12px;background:#fff;color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.row>div{flex:1 1 200px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{min-height:48px;padding:6px 16px;border:1px solid var(--pri);background:#fff;color:var(--pri);border-radius:8px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pri);color:#fff}
+.pbtn{display:inline-flex;align-items:center;min-height:48px;padding:6px 20px;background:var(--pri);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.pbtn:hover{background:#174a2f}
+.season{display:inline-block;font-size:14px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin:0 4px 4px 0;line-height:1.6}
+.s-봄{color:var(--spring)}.s-여름{color:var(--summer)}.s-가을{color:var(--autumn)}.s-겨울{color:var(--winter)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;grid-auto-flow:dense}
+.pc{display:block;background:var(--sf);border:1px solid var(--ln);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--tx)}
+.pc:hover{border-color:var(--pri)}
+.pc img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--ln)}
+.pc .b{padding:10px 12px}
+.pc strong{display:block;font-size:1.05rem}
+.pc.wide{grid-column:span 2}.pc.wide img{aspect-ratio:2/1}
+.hero{display:block;background:var(--sf);border:1px solid var(--ln);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--tx)}
+.hero img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero .b{padding:14px 16px}
+.hero .t{font-size:20px;font-weight:700}
+.detail img.big{display:block;width:100%;max-height:70vh;object-fit:cover;border-radius:8px}
+table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--ln);border-radius:8px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{width:34%;color:var(--sub);font-weight:700;font-size:15px}
+tr:last-child th,tr:last-child td{border-bottom:0}
+details{margin:8px 0}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--pri)}
+.warn{border:1px solid var(--acc);border-left-width:6px;background:#fff;padding:12px 14px;border-radius:8px;margin:16px 0}
+.warn b{color:var(--acc)}
+.empty{padding:32px 0;color:var(--sub)}
+footer{max-width:1120px;margin:0 auto;padding:16px;color:var(--sub);font-size:15px;border-top:1px solid var(--ln)}
+.sec{margin-top:32px}
+@media(min-width:768px){
+body{padding-bottom:0}.tabs{display:none}
+.top nav.dt{display:flex;gap:4px}
+.top nav.dt a{color:#fff;text-decoration:none;min-height:48px;display:flex;align-items:center;padding:0 14px;border-radius:8px}
+.top nav.dt a[aria-current=page]{background:rgba(255,255,255,.18);font-weight:700}
+.grid{grid-template-columns:repeat(3,1fr);gap:16px}
+.detail{display:grid;grid-template-columns:45% 1fr;gap:24px;align-items:start}
+.hero{display:grid;grid-template-columns:1fr 1fr}.hero img{height:100%;aspect-ratio:auto}
+h1{font-size:36px}
+.sec{margin-top:48px}
+}
+@media(min-width:1440px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">새들뫼휴먼시아 식물도감</a>
+  <nav class="dt" aria-label="주 메뉴" id="dtnav"></nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  <p>식용·약용 목적으로 따라 하지 마세요. 이름이 확실하지 않은 식물은 "추정"으로 표시합니다. 사진은 직접 촬영했고, 설명은 계속 보완하며 전문가 검수를 거칩니다.</p>
+</footer>
+<nav class="tabs" aria-label="하단 메뉴" id="tabs"></nav>
 <script>
-function ph(p){return `<div class="ph"><img src="${p.photo}" alt="${p.name} 사진" onerror="this.remove()"><span>${p.emoji}</span></div>`}
-let P=[],q="",s="전체";const A=document.getElementById("app"),S=["전체","봄","여름","가을","겨울"];
-fetch("plants.json").then(r=>r.json()).then(d=>{P=d;route()});
+const NAV=[["#/","홈"],["#/find","찾기"],["#/book","도감"],["#/season","계절"]];
+const SEASONS=["봄","여름","가을","겨울"];
+let P=[];const A=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function curSeason(){const m=new Date().getMonth()+1;return m>=3&&m<=5?"봄":m<=8&&m>=6?"여름":m>=9&&m<=11?"가을":"겨울"}
+function tag(s){return `<span class="season s-${s}">${s}</span>`}
+function card(p,i){return `<a class="pc${i===0&&false?" wide":""}" href="#/plant/${p.id}"><img src="${p.photo}" alt="${esc(p.name)} 사진" loading="lazy"><div class="b"><strong>${esc(p.name)}</strong><span class="sci">${esc(p.sci)}</span><div>${p.seasons.map(tag).join("")}</div></div></a>`}
+function grid(list){
+  if(!list.length)return `<p class="empty">조건에 맞는 식물이 없습니다. 조건을 바꿔 보세요.</p>`;
+  return `<div class="grid">${list.map((p,i)=>{const w=i%5===0&&list.length>2;return card(p,i).replace('class="pc"',`class="pc${w?" wide":""}"`)}).join("")}</div>`}
+function nav(h){
+  const mk=cls=>NAV.map(([k,n])=>`<a href="${k}"${k===h?' aria-current="page"':""}>${n}</a>`).join("");
+  document.getElementById("dtnav").innerHTML=mk();document.getElementById("tabs").innerHTML=mk()}
+function setView(html,title){A.innerHTML=`<div class="fade">${html}</div>`;document.title=(title?title+" · ":"")+"새들뫼휴먼시아 식물도감";scrollTo(0,0);A.focus({preventScroll:true})}
+
+function home(){
+  const day=Math.floor(Date.now()/864e5);const t=P[day%P.length];const cs=curSeason();
+  const now=P.filter(p=>p.seasons.includes(cs));const recent=P.slice(-4).reverse();
+  setView(`<h1>우리 단지의 식물</h1><p class="lead">산책하다 만난 식물의 이름과 특징을 찾아보세요.</p>
+  <h2 style="margin-top:0">오늘의 식물</h2>
+  <a class="hero" href="#/plant/${t.id}"><img src="${t.photo}" alt="${esc(t.name)} 사진"><div class="b"><div class="t">${esc(t.name)} <span class="sci">${esc(t.sci)}</span></div><p style="margin:4px 0">${esc(t.summary)}</p><p style="margin:0;color:var(--sub)">개화시기 ${esc(t.bloom)}</p></div></a>
+  <div class="sec"><form id="sf" role="search"><label for="q">식물 이름 검색</label><div class="row" style="margin:0"><div><input id="q" type="search" placeholder="예: 소나무"></div><div style="flex:0 0 auto"><button class="pbtn" type="submit">찾기</button></div></div></form></div>
+  <h2>지금(${cs})에 볼 수 있는 식물</h2>${grid(now)}
+  <h2>최근 등록한 식물</h2>${grid(recent)}`);
+  document.getElementById("sf").onsubmit=e=>{e.preventDefault();location.hash="#/find?q="+encodeURIComponent(document.getElementById("q").value)}
+}
+
+function find(params){
+  const st={q:params.get("q")||"",season:params.get("s")||"",cat:params.get("c")||"",color:params.get("f")||""};
+  const cats=[...new Set(P.map(p=>p.cat))];
+  setView(`<h1>식물 찾기</h1><p class="lead">이름이나 특징으로 찾아보세요.</p>
+  <div class="row"><div><label for="q">이름</label><input id="q" type="search" placeholder="국명 또는 학명" value="${esc(st.q)}"></div>
+  <div><label for="c">분류</label><select id="c"><option value="">전체</option>${cats.map(c=>`<option ${c===st.cat?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div><label for="s">볼 수 있는 계절</label><select id="s"><option value="">전체</option>${SEASONS.map(c=>`<option ${c===st.season?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div><label for="f">꽃 색 (예: 흰색, 분홍)</label><input id="f" type="search" value="${esc(st.color)}"></div></div>
+  <p class="lead" id="cnt" role="status"></p><div id="res"></div>`,"식물 찾기");
+  const q=document.getElementById("q"),c=document.getElementById("c"),s=document.getElementById("s"),f=document.getElementById("f");
+  function draw(){
+    const k=q.value.trim().toLowerCase(),fc=f.value.trim();
+    const r=P.filter(p=>(!k||(p.name+p.sci).toLowerCase().includes(k))&&(!c.value||p.cat===c.value)&&(!s.value||p.seasons.includes(s.value))&&(!fc||p.flower.includes(fc)));
+    document.getElementById("cnt").textContent=r.length+"종";document.getElementById("res").innerHTML=grid(r)}
+  [q,c,s,f].forEach(e=>e.addEventListener("input",draw));draw();
+}
+
+function book(params){
+  const cat=params.get("c")||"";const cats=["",...new Set(P.map(p=>p.cat))];
+  const list=P.filter(p=>!cat||p.cat===cat);
+  setView(`<h1>식물도감</h1><p class="lead">현재 ${P.length}종을 수록했습니다.</p>
+  <div class="chips" role="group" aria-label="분류">${cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c||"전체"}</button>`).join("")}</div>${grid(list)}`,"식물도감");
+  A.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{location.hash="#/book"+(b.dataset.c?"?c="+encodeURIComponent(b.dataset.c):"")});
+}
+
+function season(params){
+  const s=params.get("s")||curSeason();
+  setView(`<h1>계절별 식물</h1><p class="lead">계절을 고르면 그때 볼 수 있는 식물을 보여 줍니다.</p>
+  <div class="chips" role="group" aria-label="계절">${SEASONS.map(x=>`<button class="chip" aria-pressed="${x===s}" data-s="${x}">${x}</button>`).join("")}</div>
+  <h2 style="margin-top:0">${s}에 볼 수 있는 식물</h2>${grid(P.filter(p=>p.seasons.includes(s)))}`,"계절별 식물");
+  A.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{location.hash="#/season?s="+encodeURIComponent(b.dataset.s)});
+}
+
+function plant(id){
+  const p=P.find(x=>x.id===id);if(!p){location.hash="#/book";return}
+  const sim=p.similar.map(i=>P.find(x=>x.id===i)).filter(Boolean);
+  setView(`<p><a href="#/book">← 도감으로</a></p><div class="detail"><div><img class="big" src="${p.photo}" alt="${esc(p.name)} 사진"></div>
+  <div><h1>${esc(p.name)}</h1><p class="sci" style="margin:0 0 8px">${esc(p.sci)}</p><div>${p.seasons.map(tag).join("")}</div>
+  <p>${esc(p.summary)}</p>
+  <table><tbody><tr><th scope="row">개화시기</th><td>${esc(p.bloom)}</td></tr><tr><th scope="row">꽃 색</th><td>${esc(p.flower)}</td></tr><tr><th scope="row">열매</th><td>${esc(p.fruit)}</td></tr><tr><th scope="row">생육환경</th><td>${esc(p.habitat)}</td></tr></tbody></table>
+  ${p.toxic?`<div class="warn"><b>주의</b><br>${esc(p.toxic)}</div>`:""}
+  <details><summary>더 보기 (학명·과·특징)</summary><table><tbody><tr><th scope="row">학명</th><td><span class="sci">${esc(p.sci)}</span></td></tr><tr><th scope="row">과</th><td>${esc(p.family)}</td></tr><tr><th scope="row">분류</th><td>${esc(p.type)}</td></tr></tbody></table><p>${esc(p.detail)}</p><p><b>찾아보기 팁</b> ${esc(p.tip)}</p></details></div></div>
+  ${sim.length?`<h2>비슷한 식물</h2>${grid(sim)}`:""}`,p.name);
+}
+
+function route(){
+  const raw=location.hash||"#/";const [path,qs]=raw.split("?");const params=new URLSearchParams(qs||"");
+  nav(path==="#/find"||path==="#/book"||path==="#/season"?path:path.startsWith("#/plant/")?"#/book":"#/");
+  if(path.startsWith("#/plant/"))plant(decodeURIComponent(path.slice(8)));
+  else if(path==="#/find")find(params);else if(path==="#/book")book(params);else if(path==="#/season")season(params);else home();
+}
 addEventListener("hashchange",route);
-function route(){const id=location.hash.slice(1);const p=P.find(x=>x.id===id);p?detail(p):list()}
-function list(){
-A.innerHTML=`<input id="q" type="search" placeholder="식물 이름 검색 (예: 소나무)" aria-label="식물 검색" value="${q}">
-<div class="f" role="group" aria-label="계절">${S.map(x=>`<button class="${x===s?"on":""}" data-s="${x}">${x==="전체"?"전체":x+"에 볼 수 있음"}</button>`).join("")}</div><div id="g" class="grid"></div>`;
-const i=document.getElementById("q");i.oninput=()=>{q=i.value;draw()};
-A.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{s=b.dataset.s;list()});draw()}
-function draw(){const r=P.filter(p=>(s==="전체"||p.seasons.includes(s))&&(p.name+p.sci).toLowerCase().includes(q.trim().toLowerCase()));
-document.getElementById("g").innerHTML=r.length?r.map(p=>`<button class="card" onclick="location.hash='${p.id}'">${ph(p)}<div class="b"><h2>${p.name}</h2><div class="sci">${p.sci}</div><div>${p.seasons.map(x=>`<span class="tag">${x}</span>`).join("")}</div></div></button>`).join(""):`<div class="empty">검색 결과가 없어요.</div>`}
-function detail(p){scrollTo(0,0);A.innerHTML=`<button class="back" onclick="location.hash=''">← 목록으로</button><div class="d">${ph(p)}<h2>${p.name}</h2><div class="sci">${p.sci} · ${p.type}</div><p>${p.summary}</p><p>${p.detail}</p><p><b>찾아보기 팁:</b> ${p.tip}</p>${p.toxic?`<div class="warn">⚠️ <b>주의</b><br>${p.toxic}</div>`:""}<div>${p.seasons.map(x=>`<span class="tag">${x}</span>`).join("")}</div></div>`}
-</script></body></html>
+fetch("plants.json").then(r=>r.json()).then(d=>{P=d;route()}).catch(()=>{A.innerHTML="<p class='empty'>자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>"});
+</script>
+</body>
+</html>

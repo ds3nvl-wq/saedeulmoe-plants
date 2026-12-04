@@ -15,7 +15,14 @@
   "detail": "가지 끝에 바늘잎이 두 개씩 모여 납니다. 늦봄에 꽃가루(송화가루)가 날리고, 솔방울은 이듬해 가을에 익습니다. 겨울에도 푸르러서 단지 풍경의 중심이 됩니다.",
   "tip": "겨울에도 잎이 푸른 나무를 찾아보세요.",
   "toxic": "",
-  "photo": "photos/pine.jpg"
+  "photo": "photos/pine.jpg",
+  "cat": "나무",
+  "family": "소나무과",
+  "bloom": "5월",
+  "flower": "수꽃 황록색, 암꽃 자줏빛",
+  "fruit": "구과(솔방울), 이듬해 가을",
+  "habitat": "양지",
+  "similar": []
  },
  {
   "id": "ginkgo",
@@ -31,7 +38,14 @@
   "detail": "암나무와 수나무가 따로 있습니다. 암나무 열매의 겉껍질은 냄새가 강하고, 만지면 피부가 가려울 수 있습니다. 가을 노란 단풍이 특히 눈에 띕니다.",
   "tip": "가을에 바닥에 떨어진 열매는 맨손으로 만지지 마세요.",
   "toxic": "열매 겉껍질은 피부에 닿으면 가려움을 일으킬 수 있고, 날로 먹으면 안 됩니다.",
-  "photo": "photos/ginkgo.jpg"
+  "photo": "photos/ginkgo.jpg",
+  "cat": "나무",
+  "family": "은행나무과",
+  "bloom": "4~5월",
+  "flower": "연한 황록색(눈에 잘 띄지 않음)",
+  "fruit": "종자(은행), 9~10월",
+  "habitat": "양지",
+  "similar": []
  },
  {
   "id": "zelkova",
@@ -47,7 +61,14 @@
   "detail": "잎 가장자리에 톱니가 있고 끝이 뾰족합니다. 쉼터나 놀이터 옆에서 자주 볼 수 있고, 가을에는 노란색에서 갈색으로 물듭니다.",
   "tip": "여름 낮에 그늘이 큰 나무를 찾아보세요.",
   "toxic": "",
-  "photo": "photos/zelkova.jpg"
+  "photo": "photos/zelkova.jpg",
+  "cat": "나무",
+  "family": "느릅나무과",
+  "bloom": "4~5월",
+  "flower": "연한 황록색",
+  "fruit": "핵과, 가을",
+  "habitat": "양지",
+  "similar": []
  },
  {
   "id": "cherry",
@@ -63,7 +84,14 @@
   "detail": "4월 초에 연분홍빛이 도는 흰 꽃이 핍니다. 꽃이 진 뒤 5~6월에 버찌(열매)가 검붉게 익습니다.",
   "tip": "꽃이 지고 나면 잎 사이로 열매를 찾아보세요.",
   "toxic": "",
-  "photo": "photos/cherry.jpg"
+  "photo": "photos/cherry.jpg",
+  "cat": "나무",
+  "family": "장미과",
+  "bloom": "4월 초",
+  "flower": "연분홍빛 도는 흰색",
+  "fruit": "핵과(버찌), 5~6월",
+  "habitat": "양지",
+  "similar": []
  },
  {
   "id": "maple",
@@ -79,7 +107,14 @@
   "detail": "잎이 5~7갈래로 갈라집니다. 단풍 색이 곱고, 단지 입구나 산책로 주변에 자주 심습니다.",
   "tip": "가을에 잎 모양을 손바닥과 비교해 보세요.",
   "toxic": "",
-  "photo": "photos/maple.jpg"
+  "photo": "photos/maple.jpg",
+  "cat": "나무",
+  "family": "무환자나무과",
+  "bloom": "5월",
+  "flower": "붉은 자줏빛",
+  "fruit": "시과(날개 달린 열매), 9~10월",
+  "habitat": "양지~반그늘",
+  "similar": []
  },
  {
   "id": "royal-azalea",
@@ -94,7 +129,16 @@
   "detail": "잎이 가지 끝에 모여 납니다. 꽃은 잎과 함께 또는 잎보다 먼저 핍니다. 철쭉류는 독성이 있다고 알려져 있습니다.",
   "tip": "영산홍과 꽃 색, 잎 모양을 비교해 보세요.",
   "toxic": "철쭉류는 독성이 있다고 알려져 있습니다. 먹지 마세요. 아이와 반려동물이 입에 넣지 않게 주의하세요.",
-  "photo": "photos/royal-azalea.jpg"
+  "photo": "photos/royal-azalea.jpg",
+  "cat": "관목",
+  "family": "진달래과",
+  "bloom": "4~5월",
+  "flower": "연분홍",
+  "fruit": "삭과, 9~10월",
+  "habitat": "양지~반그늘",
+  "similar": [
+   "yeongsanhong"
+  ]
  },
  {
   "id": "yeongsanhong",
@@ -110,7 +154,16 @@
   "detail": "철쭉보다 잎이 작고 윤기가 납니다. 겨울에도 잎이 일부 남아 있습니다. 영산홍도 철쭉과 같은 진달래속 식물입니다.",
   "tip": "겨울에 잎이 남아 있는지 확인해 보세요.",
   "toxic": "진달래속 식물로 독성이 있다고 알려져 있습니다. 먹지 마세요.",
-  "photo": "photos/yeongsanhong.jpg"
+  "photo": "photos/yeongsanhong.jpg",
+  "cat": "관목",
+  "family": "진달래과",
+  "bloom": "4~5월",
+  "flower": "분홍·붉은색(품종에 따라 다름)",
+  "fruit": "삭과",
+  "habitat": "양지",
+  "similar": [
+   "royal-azalea"
+  ]
  },
  {
   "id": "boxwood",
@@ -128,7 +181,16 @@
   "detail": "잎이 작고 두꺼우며 마주 납니다. 이른 봄에 눈에 띄지 않는 연노란 작은 꽃이 핍니다. 다듬기에 강해서 낮은 울타리로 많이 씁니다.",
   "tip": "화단 가장자리의 낮은 울타리를 보세요.",
   "toxic": "잎 등에 독성 성분이 있다고 알려져 있습니다. 먹지 마세요.",
-  "photo": "photos/boxwood.jpg"
+  "photo": "photos/boxwood.jpg",
+  "cat": "관목",
+  "family": "회양목과",
+  "bloom": "3~4월",
+  "flower": "연노랑(작아서 눈에 잘 띄지 않음)",
+  "fruit": "삭과, 6~7월",
+  "habitat": "양지~그늘",
+  "similar": [
+   "euonymus"
+  ]
  },
  {
   "id": "yew",
@@ -144,7 +206,14 @@
   "detail": "가을에 붉은 컵 모양의 열매(가종피)가 달립니다. 잎은 짙은 녹색이고 겨울에도 유지됩니다.",
   "tip": "가을에 붉은 열매가 눈에 띄지만 만지거나 먹지 마세요.",
   "toxic": "잎과 씨앗에 독성이 있습니다. 붉은 열매를 입에 넣지 않도록 특히 주의하세요.",
-  "photo": "photos/yew.jpg"
+  "photo": "photos/yew.jpg",
+  "cat": "나무",
+  "family": "주목과",
+  "bloom": "4월",
+  "flower": "눈에 잘 띄지 않음",
+  "fruit": "붉은 가종피, 8~9월",
+  "habitat": "반그늘",
+  "similar": []
  },
  {
   "id": "euonymus",
@@ -161,7 +230,16 @@
   "detail": "잎이 두껍고 광택이 납니다. 초여름에 연한 황록색 작은 꽃이 피고, 가을~겨울에 열매가 벌어지며 주황색 씨앗이 드러납니다.",
   "tip": "겨울 열매가 벌어진 모습을 찾아보세요.",
   "toxic": "",
-  "photo": "photos/euonymus.jpg"
+  "photo": "photos/euonymus.jpg",
+  "cat": "관목",
+  "family": "노박덩굴과",
+  "bloom": "6~7월",
+  "flower": "연한 황록색",
+  "fruit": "삭과, 10~11월(주황색 씨앗)",
+  "habitat": "양지~그늘",
+  "similar": [
+   "boxwood"
+  ]
  },
  {
   "id": "fringe",
@@ -177,7 +255,14 @@
   "detail": "꽃이 쌀밥처럼 보인다고 해서 이팝나무라는 이름이 붙었다고 합니다. 가로수와 단지 입구에 많이 심고, 가을에는 검푸른 열매가 달립니다.",
   "tip": "5월에 나무 전체가 흰 꽃으로 덮인 모습을 찾아보세요.",
   "toxic": "",
-  "photo": "photos/fringe.jpg"
+  "photo": "photos/fringe.jpg",
+  "cat": "나무",
+  "family": "물푸레나무과",
+  "bloom": "5월",
+  "flower": "흰색",
+  "fruit": "핵과(검푸른색), 9~10월",
+  "habitat": "양지",
+  "similar": []
  },
  {
   "id": "rose",
@@ -194,6 +279,13 @@
   "detail": "품종이 매우 많고 꽃 색도 다양합니다. 줄기에 가시가 있어 만질 때 주의해야 합니다.",
   "tip": "줄기의 가시에 찔리지 않게 눈으로만 관찰하세요.",
   "toxic": "",
-  "photo": "photos/rose.jpg"
+  "photo": "photos/rose.jpg",
+  "cat": "관목",
+  "family": "장미과",
+  "bloom": "5~6월",
+  "flower": "품종에 따라 다양",
+  "fruit": "붉은 열매(가을)",
+  "habitat": "양지",
+  "similar": []
  }
 ]
