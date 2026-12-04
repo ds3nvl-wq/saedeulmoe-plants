@@ -1,0 +1,41 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새들뫼휴먼시아 식물 도감</title>
+<style>
+:root{--g:#1f5f3a;--bg:#f4f8f2;--c:#fff;--t:#17231b}
+*{box-sizing:border-box}body{margin:0;font:18px/1.6 system-ui,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--t)}
+header{background:var(--g);color:#fff;padding:20px 16px}h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0;opacity:.9}
+main{max-width:900px;margin:0 auto;padding:16px}
+input{width:100%;font:inherit;padding:12px 14px;border:2px solid #9bb8a4;border-radius:10px}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.f button{font:inherit;padding:8px 16px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:99px;cursor:pointer}
+.f button.on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--c);border-radius:14px;overflow:hidden;box-shadow:0 1px 4px #0002;cursor:pointer;border:0;text-align:left;font:inherit;padding:0}
+.ph{position:relative;overflow:hidden;height:120px;display:flex;align-items:center;justify-content:center;font-size:56px;background:#dcebd9}
+.b{padding:12px 14px}.b h2{margin:0;font-size:1.2rem}.sci{font-style:italic;color:#4a6552;font-size:.9rem}
+.tag{display:inline-block;font-size:.8rem;background:#e6f0e3;border-radius:6px;padding:1px 8px;margin:4px 4px 0 0}
+.warn{background:#fff3cd;border-left:6px solid #e0a800;padding:10px 12px;border-radius:6px;margin:12px 0}
+.back{font:inherit;background:none;border:0;color:var(--g);text-decoration:underline;cursor:pointer;padding:0;margin-bottom:10px}
+.d{background:#fff;border-radius:14px;padding:16px}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d .ph{height:180px;border-radius:10px;font-size:90px}
+footer{max-width:900px;margin:0 auto;padding:16px;font-size:.9rem;color:#4a6552}
+.empty{padding:30px;text-align:center}
+</style></head><body>
+<header><h1>🌿 새들뫼휴먼시아 식물 도감</h1><p>우리 단지 주변 식물을 찾아보세요 <small>(12종)</small></p></header>
+<main id="app"></main>
+<footer>※ 식용·약용 목적으로 따라 하지 마세요. 식물 이름이 확실하지 않은 종은 "추정"으로 표시합니다. 사진은 직접 촬영했습니다. 설명은 일반 자료를 바탕으로 한 안내이며 계속 보완합니다.</footer>
+<script>
+function ph(p){return `<div class="ph"><img src="${p.photo}" alt="${p.name} 사진" onerror="this.remove()"><span>${p.emoji}</span></div>`}
+let P=[],q="",s="전체";const A=document.getElementById("app"),S=["전체","봄","여름","가을","겨울"];
+fetch("plants.json").then(r=>r.json()).then(d=>{P=d;route()});
+addEventListener("hashchange",route);
+function route(){const id=location.hash.slice(1);const p=P.find(x=>x.id===id);p?detail(p):list()}
+function list(){
+A.innerHTML=`<input id="q" type="search" placeholder="식물 이름 검색 (예: 소나무)" aria-label="식물 검색" value="${q}">
+<div class="f" role="group" aria-label="계절">${S.map(x=>`<button class="${x===s?"on":""}" data-s="${x}">${x==="전체"?"전체":x+"에 볼 수 있음"}</button>`).join("")}</div><div id="g" class="grid"></div>`;
+const i=document.getElementById("q");i.oninput=()=>{q=i.value;draw()};
+A.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{s=b.dataset.s;list()});draw()}
+function draw(){const r=P.filter(p=>(s==="전체"||p.seasons.includes(s))&&(p.name+p.sci).toLowerCase().includes(q.trim().toLowerCase()));
+document.getElementById("g").innerHTML=r.length?r.map(p=>`<button class="card" onclick="location.hash='${p.id}'">${ph(p)}<div class="b"><h2>${p.name}</h2><div class="sci">${p.sci}</div><div>${p.seasons.map(x=>`<span class="tag">${x}</span>`).join("")}</div></div></button>`).join(""):`<div class="empty">검색 결과가 없어요.</div>`}
+function detail(p){scrollTo(0,0);A.innerHTML=`<button class="back" onclick="location.hash=''">← 목록으로</button><div class="d">${ph(p)}<h2>${p.name}</h2><div class="sci">${p.sci} · ${p.type}</div><p>${p.summary}</p><p>${p.detail}</p><p><b>찾아보기 팁:</b> ${p.tip}</p>${p.toxic?`<div class="warn">⚠️ <b>주의</b><br>${p.toxic}</div>`:""}<div>${p.seasons.map(x=>`<span class="tag">${x}</span>`).join("")}</div></div>`}
+</script></body></html>
