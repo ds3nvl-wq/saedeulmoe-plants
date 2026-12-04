@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>관리자 · 새들뫼휴먼시아 식물도감</title>
+<style>
+:root{--bg:#F2F1EE;--ink:#030504;--sub:#5D5D5B;--pri:#034E25;--ln:#D0CFCD;--bad:#8A1C1C;--serif:"Noto Serif KR","Nanum Myeongjo",Batang,serif}
+*{box-sizing:border-box}html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+header{background:var(--ink);color:#fff;padding:0 16px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header b{font-family:var(--serif)}header a{color:#fff}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 96px}
+h1{font-family:var(--serif);font-size:26px;margin:0 0 8px}
+h2{font-family:var(--serif);font-size:20px;margin:0 0 12px}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+input[type=text],input[type=password],select,textarea{width:100%;font:inherit;min-height:48px;padding:8px 10px;border:1px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink)}
+textarea{min-height:96px}
+button,.btn{font:inherit;min-height:48px;padding:6px 18px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:2px;cursor:pointer;font-weight:700}
+button.pri{background:var(--ink);color:#fff}button.bad{color:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.box{background:#fff;border:1px solid var(--ln);padding:16px;margin:16px 0;border-radius:2px}
+.note{color:var(--sub);font-size:14px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.list img{width:56px;height:56px;object-fit:cover;border-radius:2px;background:var(--ln)}
+.list .t{flex:1;min-width:0}.list .t b{display:block}
+.chg{font-size:13px;font-weight:700;color:var(--pri)}
+.grid2{display:grid;grid-template-columns:1fr;gap:0 16px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.seas label{display:inline-flex;gap:6px;align-items:center;margin:0 14px 0 0;font-weight:400;min-height:48px}
+.seas input{width:22px;height:22px}
+.err{color:var(--bad);margin:8px 0;white-space:pre-line}
+.ok{color:var(--pri);margin:8px 0;white-space:pre-line}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ink);padding:10px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hide{display:none}
+dialog{border:1px solid var(--ink);border-radius:2px;padding:20px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(3,5,4,.5)}dialog p{white-space:pre-line;margin:0 0 16px}dialog .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.thumb{width:140px;height:140px;object-fit:cover;border-radius:2px;background:var(--ln);display:block}
+</style></head><body>
+<header><b>새들뫼휴먼시아 식물도감 · 관리자</b><a href="./">사이트로 돌아가기</a></header>
+<main id="app"></main>
+<dialog id="dlg"><p id="dm"></p><div class="row"><button id="dn">취소</button><button class="pri" id="dy">확인</button></div></dialog>
+<script src="admin-core.js"></script>
+<script>
+let TOKEN="",PL=[],ORIG="",PHOTOS={},DELPHOTOS=[],DIRTY=false,SEL=null;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function ask(msg,yes,no){return new Promise(res=>{const d=$("#dlg");$("#dm").textContent=msg;$("#dy").textContent=yes||"확인";$("#dn").textContent=no||"취소";
+  const done=v=>{d.close();res(v)};$("#dy").onclick=()=>done(true);$("#dn").onclick=()=>done(false);d.oncancel=e=>{e.preventDefault();done(false)};d.showModal();$("#dn").focus()})}
+const SEAS=["봄","여름","가을","겨울"];
+addEventListener("beforeunload",e=>{if(DIRTY){e.preventDefault();e.returnValue=""}});
+
+function login(msg){
+  $("#app").innerHTML=`<h1>관리자 로그인</h1>
+  <p class="note">이 화면은 누구나 열 수 있지만, 관리자 본인의 GitHub 토큰이 있어야 내용을 바꿀 수 있습니다. 토큰은 이 탭의 메모리에만 있고 GitHub 서버로만 전송됩니다. 어디에도 저장되지 않으며 탭을 닫으면 사라집니다.</p>
+  <div class="box"><label for="tk">GitHub 토큰 (fine-grained, 이 저장소 Contents: 읽기·쓰기)</label>
+  <input id="tk" type="password" autocomplete="off" spellcheck="false">
+  <p class="err" id="e">${esc(msg||"")}</p><button class="pri" id="go">연결</button></div>
+  <details><summary>토큰 만드는 방법</summary><ol>
+  <li>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</li>
+  <li>Repository access: <b>Only select repositories</b> → saedeulmoe-plants</li>
+  <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+  <li>만료일은 짧게(예: 30일) 정하고 생성한 토큰을 위 칸에 붙여넣습니다.</li></ol></details>`;
+  $("#go").onclick=connect;$("#tk").addEventListener("keydown",e=>{if(e.key==="Enter")connect()});
+}
+async function connect(){
+  const t=$("#tk").value.trim();if(!t)return;$("#go").disabled=true;$("#e").textContent="";
+  try{const f=await ghGet(t,"plants.json");if(!f)throw new Error("plants.json 을 찾지 못했습니다.");
+    TOKEN=t;ORIG=b64dec(f.content);PL=JSON.parse(ORIG);PHOTOS={};DELPHOTOS=[];DIRTY=false;SEL=null;main()}
+  catch(e){login(e.message)}
+}
+function main(){
+  $("#app").innerHTML=`<h1>식물 관리</h1><p class="note">수정과 삭제는 아래 "변경 저장"을 누를 때 사이트에 반영됩니다. 반영까지 약 1~2분 걸립니다.</p>
+  <div class="box"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">식물 ${PL.length}종</h2><button id="add">+ 식물 추가</button></div>
+  <ul class="list" id="ls"></ul></div><div id="ed"></div>
+  <div class="bar"><span id="st" class="note"></span><span><button id="dl">백업 내려받기</button> <button class="pri" id="sv">변경 저장</button></span></div>`;
+  $("#add").onclick=()=>{SEL=-1;edit()};$("#dl").onclick=backup;$("#sv").onclick=save;list()}
+function list(){
+  $("#ls").innerHTML=PL.map((p,i)=>`<li><img src="${esc(PHOTOS[p.photo]?PHOTOS[p.photo].url:p.photo)}" alt=""><div class="t"><b>${esc(p.name)}</b><span class="note">${esc(p.sci)} · ${esc(p.seasons.join("·"))}</span></div><button data-e="${i}">수정</button><button class="bad" data-d="${i}">삭제</button></li>`).join("");
+  $("#ls").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{SEL=+b.dataset.e;edit()});
+  $("#ls").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>del(+b.dataset.d));
+  $("#st").textContent=DIRTY?"저장하지 않은 변경이 있습니다.":"변경 없음"}
+async function del(i){const p=PL[i];
+  if(!await ask(`"${p.name}"을(를) 삭제할까요?\n저장하기 전에는 사이트에 반영되지 않습니다.`,"삭제"))return;
+  const rm=await ask("사진 파일도 함께 삭제할까요?","사진도 삭제","목록에서만 삭제");
+  if(rm&&p.photo.startsWith("photos/"))DELPHOTOS.push(p.photo);
+  PL.splice(i,1);DIRTY=true;SEL=null;$("#ed").innerHTML="";main2()}
+function main2(){const h=$("#app h2");if(h)h.textContent="식물 "+PL.length+"종";list()}
+function edit(){
+  const n=SEL===-1,p=n?{id:"",name:"",sci:"",type:"",cat:"나무",family:"",bloom:"",flower:"",fruit:"",habitat:"",seasons:[],summary:"",detail:"",tip:"",toxic:"",similar:[],photo:""}:{...PL[SEL]};
+  const f=(k,l,ta)=>`<div><label for="f_${k}">${l}</label>${ta?`<textarea id="f_${k}">${esc(p[k])}</textarea>`:`<input type="text" id="f_${k}" value="${esc(p[k])}">`}</div>`;
+  $("#ed").innerHTML=`<div class="box"><h2>${n?"새 식물 추가":esc(p.name)+" 수정"}</h2>
+  <div class="grid2">
+  <div><label for="f_id">ID (영문 소문자·숫자·하이픈, 사진 파일 이름에 쓰임)</label><input type="text" id="f_id" value="${esc(p.id)}" ${n?"":"readonly"}></div>
+  ${f("name","이름(국명)")}${f("sci","학명")}${f("type","수형(예: 낙엽 교목)")}
+  <div><label for="f_cat">분류</label><select id="f_cat"><option ${p.cat==="나무"?"selected":""}>나무</option><option ${p.cat==="관목"?"selected":""}>관목</option></select></div>
+  ${f("family","과")}${f("bloom","개화시기")}${f("flower","꽃 색")}${f("fruit","열매")}${f("habitat","생육환경")}
+  </div>
+  <label>볼 수 있는 계절</label><div class="seas">${SEAS.map(s=>`<label><input type="checkbox" class="se" value="${s}" ${p.seasons.includes(s)?"checked":""}>${s}</label>`).join("")}</div>
+  ${f("summary","한 줄 소개",1)}${f("detail","자세한 설명",1)}${f("tip","찾아보기 팁")}${f("toxic","독성·주의 (확인된 경우만)",1)}
+  ${f("similar","비슷한 식물 ID (쉼표로 구분)")}
+  <label>사진</label><img class="thumb" id="th" alt="현재 사진" src="${esc(PHOTOS[p.photo]?PHOTOS[p.photo].url:p.photo)}">
+  <input type="file" id="ph" accept="image/*" style="margin-top:8px"><p class="note">직접 촬영한 사진만 올리세요. 사람 얼굴과 차량 번호판이 보이면 안 됩니다. 긴 변 1000px, 약 1MB 이하로 자동으로 줄입니다.</p>
+  <p class="err" id="ee"></p>
+  <button class="pri" id="ok">${n?"추가":"수정 내용 적용"}</button> <button id="cn">닫기</button></div>`;
+  let newPhoto=null;
+  $("#ph").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{newPhoto=await shrink(file);$("#th").src=newPhoto.url}catch(x){$("#ee").textContent="사진을 읽지 못했습니다."}};
+  $("#cn").onclick=()=>{$("#ed").innerHTML=""};
+  $("#ok").onclick=()=>{
+    const q={...p};["id","name","sci","type","family","bloom","flower","fruit","habitat","summary","detail","tip","toxic"].forEach(k=>q[k]=$("#f_"+k).value.trim());
+    q.cat=$("#f_cat").value;q.seasons=[...document.querySelectorAll(".se:checked")].map(x=>x.value);
+    q.similar=$("#f_similar").value.split(",").map(x=>x.trim()).filter(Boolean);
+    if(newPhoto){q.photo="photos/"+q.id+".jpg"}
+    const others=PL.filter((_,i)=>i!==SEL);const er=validatePlant(q,others);
+    const bad=q.similar.filter(s=>!others.some(o=>o.id===s)&&s!==q.id);if(bad.length)er.push("없는 ID: "+bad.join(", "));
+    if(er.length){$("#ee").textContent=er.join("\n");return}
+    if(newPhoto)PHOTOS[q.photo]=newPhoto;
+    if(n)PL.push(q);else PL[SEL]=q;DIRTY=true;$("#ed").innerHTML="";main2()};
+}
+function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const m=1000,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");
+    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    const d=c.toDataURL("image/jpeg",.82);URL.revokeObjectURL(u);res({url:d,b64:d.split(",")[1]})};
+  img.onerror=rej;img.src=u})}
+function backup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(PL,null,1)],{type:"application/json"}));a.download="plants-backup.json";a.click()}
+async function save(){
+  if(!DIRTY){$("#st").textContent="저장할 변경이 없습니다.";return}
+  if(!await ask("변경 내용을 사이트에 저장할까요?","저장"))return;
+  $("#sv").disabled=true;const log=[];
+  try{
+    $("#st").textContent="저장 중...";
+    for(const [path,ph] of Object.entries(PHOTOS)){if(PL.some(p=>p.photo===path)){await ghPut(TOKEN,path,ph.b64,"사진 업데이트: "+path);log.push(path)}}
+    const json=JSON.stringify(PL,null,1)+"\n";
+    await ghPut(TOKEN,"plants.json",b64enc(json),"식물 정보 수정 (관리자 페이지)");
+    for(const d of DELPHOTOS){if(!PL.some(p=>p.photo===d))await ghDel(TOKEN,d,"사진 삭제: "+d)}
+    ORIG=json;PHOTOS={};DELPHOTOS=[];DIRTY=false;list();
+    $("#st").textContent="저장했습니다. 사이트 반영까지 1~2분 걸립니다."
+  }catch(e){$("#st").innerHTML="";const s=document.createElement("span");s.className="err";s.textContent="저장 실패: "+e.message+(log.length?" (일부 사진은 이미 올라갔습니다)":"");$("#st").appendChild(s)}
+  $("#sv").disabled=false}
+login();
+</script></body></html>
