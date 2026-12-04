@@ -69,10 +69,10 @@ async function connect(){
 }
 function main(){
   $("#app").innerHTML=`<h1>식물 관리</h1><p class="note">수정과 삭제는 아래 "변경 저장"을 누를 때 사이트에 반영됩니다. 반영까지 약 1~2분 걸립니다.</p>
-  <div class="box"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">식물 ${PL.length}종</h2><button id="add">+ 식물 추가</button></div>
+  <div class="box"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">식물 ${PL.length}종</h2><span><button id="rep">제보 사진 게시</button> <button id="add">+ 식물 추가</button></span></div>
   <ul class="list" id="ls"></ul></div><div id="ed"></div>
   <div class="bar"><span id="st" class="note"></span><span><button id="dl">백업 내려받기</button> <button class="pri" id="sv">변경 저장</button></span></div>`;
-  $("#add").onclick=()=>{SEL=-1;edit()};$("#dl").onclick=backup;$("#sv").onclick=save;list()}
+  $("#add").onclick=()=>{SEL=-1;edit()};$("#rep").onclick=report;$("#dl").onclick=backup;$("#sv").onclick=save;list()}
 function list(){
   $("#ls").innerHTML=PL.map((p,i)=>`<li><img src="${esc(PHOTOS[p.photo]?PHOTOS[p.photo].url:p.photo)}" alt=""><div class="t"><b>${esc(p.name)}</b><span class="note">${esc(p.sci)} · ${esc(p.seasons.join("·"))}</span></div><button data-e="${i}">수정</button><button class="bad" data-d="${i}">삭제</button></li>`).join("");
   $("#ls").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{SEL=+b.dataset.e;edit()});
@@ -115,6 +115,38 @@ function edit(){
     if(newPhoto)PHOTOS[q.photo]=newPhoto;
     if(n)PL.push(q);else PL[SEL]=q;DIRTY=true;$("#ed").innerHTML="";main2()};
 }
+function used(){const u=new Set();PL.forEach(p=>{u.add(p.photo);(p.gallery||[]).forEach(g=>u.add(g.photo))});return u}
+function report(){
+  if(!PL.length)return;
+  const today=new Date().toISOString().slice(0,10);
+  $("#ed").innerHTML=`<div class="box"><h2>제보 사진 게시</h2>
+  <p class="note">받은 제보 메일의 사진을 저장한 뒤 여기서 올립니다. 얼굴·번호판이 없는지 먼저 확인하세요. 승인한 사진은 해당 식물의 "주민이 찍은 사진"에 닉네임과 함께 표시됩니다.</p>
+  <div class="grid2"><div><label for="r_pl">식물</label><select id="r_pl">${PL.map((p,i)=>`<option value="${i}">${esc(p.name)} (${esc(p.id)})</option>`).join("")}</select></div>
+  <div><label for="r_by">닉네임 (비우면 "주민")</label><input type="text" id="r_by"></div>
+  <div><label for="r_dt">촬영·발견 날짜</label><input type="text" id="r_dt" value="${today}" placeholder="2026-12-04"></div>
+  <div><label for="r_pc">장소</label><input type="text" id="r_pc" placeholder="예: 정문, 놀이터 옆"></div></div>
+  <label for="r_ph">사진</label><img class="thumb" id="r_th" alt="미리보기" src="" style="display:none"><input type="file" id="r_ph" accept="image/*">
+  <div class="check box"><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" class="rk" style="width:22px;height:22px"> 제보자가 직접 촬영했음을 확인했습니다.</label>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" class="rk" style="width:22px;height:22px"> 사람 얼굴과 차량 번호판이 없음을 확인했습니다.</label>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" class="rk" style="width:22px;height:22px"> 제보자가 공개에 동의했음을 확인했습니다.</label></div>
+  <p class="err" id="re"></p><button class="pri" id="r_ok">게시 목록에 추가</button> <button id="r_cn">닫기</button>
+  <h2 style="margin-top:24px">이 식물의 게시된 제보 사진</h2><ul class="list" id="r_ls"></ul></div>`;
+  let np=null;
+  const drawLs=()=>{const p=PL[+$("#r_pl").value];$("#r_ls").innerHTML=(p.gallery||[]).length?(p.gallery||[]).map((g,i)=>`<li><img src="${esc(PHOTOS[g.photo]?PHOTOS[g.photo].url:g.photo)}" alt=""><div class="t"><b>${esc(g.by||"주민")}</b><span class="note">${esc(g.date||"")} ${esc(g.place||"")}</span></div><button class="bad" data-g="${i}">내리기</button></li>`).join(""):'<li class="note">아직 없습니다.</li>';
+    $("#r_ls").querySelectorAll("[data-g]").forEach(b=>b.onclick=async()=>{if(!await ask("이 제보 사진을 내릴까요?\n저장하기 전에는 사이트에 반영되지 않습니다.","내리기"))return;
+      const g=p.gallery.splice(+b.dataset.g,1)[0];if(g.photo.startsWith("photos/community/"))DELPHOTOS.push(g.photo);if(!p.gallery.length)delete p.gallery;DIRTY=true;drawLs();list()})};
+  drawLs();$("#r_pl").onchange=drawLs;
+  $("#r_ph").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{np=await shrink(f);const t=$("#r_th");t.src=np.url;t.style.display="block"}catch(x){$("#re").textContent="사진을 읽지 못했습니다."}};
+  $("#r_cn").onclick=()=>{$("#ed").innerHTML=""};
+  $("#r_ok").onclick=()=>{
+    const er=[];if(!np)er.push("사진을 선택하세요.");
+    if(![...document.querySelectorAll(".rk")].every(c=>c.checked))er.push("확인 3가지를 모두 체크하세요.");
+    const dt=$("#r_dt").value.trim();if(dt&&!/^\d{4}-\d{2}-\d{2}$/.test(dt))er.push("날짜는 2026-12-04 형식으로 입력하세요.");
+    if(er.length){$("#re").textContent=er.join("\n");return}
+    const p=PL[+$("#r_pl").value];const path="photos/community/"+p.id+"-"+Date.now().toString(36)+".jpg";
+    PHOTOS[path]=np;(p.gallery=p.gallery||[]).push({photo:path,by:$("#r_by").value.trim()||"주민",date:dt,place:$("#r_pc").value.trim()});
+    DIRTY=true;list();report();$("#r_ls").scrollIntoView({block:"nearest"});$("#ed .box h2").after(Object.assign(document.createElement("p"),{className:"ok",textContent:"추가했습니다. 아래 \"변경 저장\"을 눌러야 사이트에 반영됩니다."}))}
+}
 function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
   img.onload=()=>{const m=1000,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");
     c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
@@ -127,10 +159,10 @@ async function save(){
   $("#sv").disabled=true;const log=[];
   try{
     $("#st").textContent="저장 중...";
-    for(const [path,ph] of Object.entries(PHOTOS)){if(PL.some(p=>p.photo===path)){await ghPut(TOKEN,path,ph.b64,"사진 업데이트: "+path);log.push(path)}}
+    for(const [path,ph] of Object.entries(PHOTOS)){if(used().has(path)){await ghPut(TOKEN,path,ph.b64,"사진 업데이트: "+path);log.push(path)}}
     const json=JSON.stringify(PL,null,1)+"\n";
     await ghPut(TOKEN,"plants.json",b64enc(json),"식물 정보 수정 (관리자 페이지)");
-    for(const d of DELPHOTOS){if(!PL.some(p=>p.photo===d))await ghDel(TOKEN,d,"사진 삭제: "+d)}
+    for(const d of DELPHOTOS){if(!used().has(d))await ghDel(TOKEN,d,"사진 삭제: "+d)}
     ORIG=json;PHOTOS={};DELPHOTOS=[];DIRTY=false;list();
     $("#st").textContent="저장했습니다. 사이트 반영까지 1~2분 걸립니다."
   }catch(e){$("#st").innerHTML="";const s=document.createElement("span");s.className="err";s.textContent="저장 실패: "+e.message+(log.length?" (일부 사진은 이미 올라갔습니다)":"");$("#st").appendChild(s)}
