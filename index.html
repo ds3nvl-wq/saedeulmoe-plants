@@ -21,8 +21,8 @@ a,button,input,select{transition:color 150ms,background-color 150ms,border-color
 .top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;min-height:56px}
 .top a.brand{color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem}
 .top nav.dt{display:none}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(5,1fr);z-index:5}
-.tabs a{min-height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--sub);font-size:.95rem;font-weight:600;padding:4px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(6,1fr);z-index:5}
+.tabs a{min-width:0;min-height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--sub);font-size:.95rem;font-weight:600;padding:4px}
 .tabs a[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
 main{max-width:1120px;margin:0 auto;padding:32px 16px 48px}
 h1{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.35;margin:0 0 8px;color:var(--ink)}
@@ -65,6 +65,12 @@ details{margin:8px 0}summary{cursor:pointer;min-height:48px;display:flex;align-i
 .empty{padding:32px 0;color:var(--sub)}
 footer{max-width:1120px;margin:0 auto;padding:24px 16px;color:var(--sub);font-size:15px;border-top:1px solid var(--ln)}
 .sec{margin-top:48px}
+.steps{padding-left:1.3em}.steps li{margin:0 0 8px}
+.check{border:1px solid var(--ink);border-radius:8px;padding:12px 14px 4px;background:#fff;margin:16px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0 0 8px;min-height:48px;align-items:center}
+.check input{width:24px;height:24px;flex:0 0 24px}
+.pbtn[aria-disabled=true]{background:var(--sub);cursor:not-allowed}
+.mail{font-weight:700;overflow-wrap:anywhere}
 .front{position:relative;border-radius:8px;overflow:hidden;background:var(--ink)}
 .front img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
 .front .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(3,5,4,.82);color:#fff;padding:24px 16px}
@@ -106,7 +112,7 @@ h1{font-size:36px}
 </footer>
 <nav class="tabs" aria-label="하단 메뉴" id="tabs"></nav>
 <script>
-const NAV=[["#/","처음"],["#/home","오늘"],["#/find","찾기"],["#/book","도감"],["#/season","계절"]];
+const NAV=[["#/","처음"],["#/home","오늘"],["#/find","찾기"],["#/book","도감"],["#/season","계절"],["#/report","제보"]];
 const SEASONS=["봄","여름","가을","겨울"];
 let P=[];const A=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -125,7 +131,7 @@ function front(){
   const day=Math.floor(Date.now()/864e5);const t=P[day%P.length];const cs=curSeason();
   setView(`<section class="front"><img src="photos/complex.jpg" alt="새들뫼휴먼시아 아파트 단지 전경"><div class="cap"><h1>새들뫼휴먼시아 식물도감</h1><p>우리 단지에서 만나는 나무와 꽃을 사진으로 찾아보세요.</p><a class="btn-acc" href="#/book">식물 둘러보기</a></div></section>
   <p class="credit">대전 동구 대동 · 새들뫼휴먼시아</p>
-  <div class="stats"><div><b>${P.length}종</b>수록한 식물</div><a href="#/season?s=${cs}"><b>${cs}</b>지금 볼 수 있는 식물 보기</a><a href="#/find"><b>찾기</b>이름·꽃 색으로 찾기</a></div>
+  <div class="stats"><div><b>${P.length}종</b>수록한 식물</div><a href="#/season?s=${cs}"><b>${cs}</b>지금 볼 수 있는 식물 보기</a><a href="#/find"><b>찾기</b>이름·꽃 색으로 찾기</a><a href="#/report"><b>제보</b>찾은 식물 사진 보내기</a></div>
   <h2>오늘의 식물</h2>
   <a class="hero" href="#/plant/${t.id}"><img src="${t.photo}" alt="${esc(t.name)} 사진"><div class="b"><div class="t">${esc(t.name)} <span class="sci">${esc(t.sci)}</span></div><p style="margin:4px 0">${esc(t.summary)}</p><p style="margin:0;color:var(--sub)">개화시기 ${esc(t.bloom)}</p></div></a>`);
 }
@@ -186,11 +192,29 @@ function plant(id){
   ${sim.length?`<h2>비슷한 식물</h2>${grid(sim)}`:""}`,p.name);
 }
 
+function report(){
+  const MAIL="ds3nvl@wsu.ac.kr";
+  const subj="[식물 제보] 식물 이름(모르면 '모름')";
+  const body=["※ 사진 1~3장(장당 10MB 이하)을 이 메일에 첨부해 주세요.","","식물 이름(모르면 '모름'): ","발견한 날짜: ","발견한 장소(예: 정문, 놀이터, 산책로, 화단): ","설명(선택): ","닉네임: ","연락처(선택, 답변이 필요할 때만 사용): ","","[확인] 직접 촬영했고, 사람 얼굴과 차량 번호판이 나오지 않았으며, 승인 후 도감에 공개되는 것에 동의합니다."].join("\n");
+  const href="mailto:"+MAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+  setView(`<h1>식물 사진 제보</h1><p class="lead">단지에서 만난 식물 사진을 보내 주세요. 관리자가 확인한 뒤 도감에 올립니다.</p>
+  <h2 style="margin-top:32px">보내는 방법</h2>
+  <ol class="steps"><li>아래 세 가지를 모두 확인해 체크합니다.</li><li>"메일 쓰기" 버튼을 누르면 양식이 채워진 메일 창이 열립니다.</li><li>사진을 첨부하고, 빈칸을 채워 보냅니다.</li></ol>
+  <p>버튼이 열리지 않으면 <span class="mail">${MAIL}</span> 로 직접 보내 주세요.</p>
+  <div class="check" role="group" aria-label="보내기 전 확인"><label><input type="checkbox" class="ck"> 직접 촬영한 사진입니다.</label><label><input type="checkbox" class="ck"> 사람 얼굴과 차량 번호판이 나오지 않았습니다.</label><label><input type="checkbox" class="ck"> 승인 후 도감에 공개되는 것에 동의합니다.</label></div>
+  <a id="go" class="pbtn" role="button" aria-disabled="true" href="#/report">메일 쓰기</a>
+  <p class="lead" id="gm" role="status" style="margin-top:8px">세 가지를 모두 체크하면 버튼이 켜집니다.</p>
+  <h2>안내</h2><ul class="steps"><li>사진은 장당 10MB 이하, 3장까지 보내 주세요.</li><li>식물 이름을 모르면 "모름"이라고 적어 주세요. 관리자가 확인해서 이름을 붙입니다.</li><li>받는 개인정보는 닉네임과 선택 연락처뿐이며, 제보 처리에만 쓰고 사이트에 공개하지 않습니다.</li><li>검수 전 제보와 이름이 확인되지 않은 식물, 얼굴·번호판이 보이는 사진은 공개하지 않습니다.</li><li>메일은 직접 보내는 방식이라 보낸 사람이 입력한 내용이 그대로 전달됩니다. 처리 상황은 따로 알려 드리지 못할 수 있습니다.</li></ul>`,"사진 제보");
+  const cks=[...A.querySelectorAll(".ck")],go=document.getElementById("go"),gm=document.getElementById("gm");
+  function upd(){const ok=cks.every(c=>c.checked);go.setAttribute("aria-disabled",ok?"false":"true");go.setAttribute("href",ok?href:"#/report");gm.textContent=ok?"메일 창이 열리면 사진을 첨부해 주세요.":"세 가지를 모두 체크하면 버튼이 켜집니다."}
+  cks.forEach(c=>c.addEventListener("change",upd));
+  go.addEventListener("click",e=>{if(go.getAttribute("aria-disabled")==="true"){e.preventDefault();gm.focus&&0}});
+}
 function route(){
   const raw=location.hash||"#/";const [path,qs]=raw.split("?");const params=new URLSearchParams(qs||"");
-  nav(["#/find","#/book","#/season","#/home"].includes(path)?path:path.startsWith("#/plant/")?"#/book":"#/");
+  nav(["#/find","#/book","#/season","#/home","#/report"].includes(path)?path:path.startsWith("#/plant/")?"#/book":"#/");
   if(path.startsWith("#/plant/"))plant(decodeURIComponent(path.slice(8)));
-  else if(path==="#/find")find(params);else if(path==="#/book")book(params);else if(path==="#/season")season(params);else if(path==="#/home")home();else front();
+  else if(path==="#/find")find(params);else if(path==="#/book")book(params);else if(path==="#/season")season(params);else if(path==="#/home")home();else if(path==="#/report")report();else front();
 }
 addEventListener("hashchange",route);
 fetch("plants.json").then(r=>r.json()).then(d=>{P=d;route()}).catch(()=>{A.innerHTML="<p class='empty'>자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>"});
