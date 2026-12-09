@@ -82,7 +82,7 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px;color:var(--sub);font-si
 .front .sp{left:-46px;bottom:-14px;width:120px;z-index:2}
 .front .cap{position:relative;z-index:1;color:var(--ink);padding:0}
 .front .ph{position:relative;z-index:1;margin:0 -20px;border:0}
-.front .ph>img:first-child{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
+.front .ph>img:first-child{-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect;display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
 .eyebrow{font-family:var(--ui);display:block;font-size:13px;letter-spacing:.14em;color:var(--acc);margin:0 0 10px}
 .front h1{word-break:keep-all;color:var(--ink);margin:0 0 10px;font-size:30px;letter-spacing:-.02em;line-height:1.25;font-weight:600}
 .front p{margin:0 0 20px;color:#3a3a38;max-width:30em}
@@ -141,7 +141,7 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px;color:var(--sub);font-si
 main{padding-top:56px}.mini{grid-template-columns:repeat(4,1fr)}.go{grid-template-columns:repeat(4,1fr)}.courses{grid-template-columns:repeat(4,1fr)}.banner{flex-direction:row;align-items:center;justify-content:space-between;padding:28px 36px}h1{font-size:44px}h2{font-size:26px;margin-top:80px}
 .front{margin:-56px calc(50% - 50vw) 0;flex-direction:row;align-items:center;gap:56px;padding:72px max(24px,calc(50vw - 560px)) 72px;min-height:560px}
 .front .cap{flex:1 1 46%}.front h1{font-size:42px}
-.front .ph{flex:1 1 54%;margin:0;border-radius:2px;box-shadow:0 18px 40px rgba(3,5,4,.18)}
+.front .ph{flex:1 1 54%;margin:0;border-radius:0;box-shadow:none}
 .front .ph>img:first-child{aspect-ratio:4/3;max-height:480px}
 .front .lf-tr{width:min(28vw,380px)}.front .lf-l{width:46px;top:38%}.front .sp{left:-60px;width:170px;bottom:-24px}
 .eyebrow{font-size:14px}
