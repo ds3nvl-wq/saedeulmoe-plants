@@ -238,7 +238,8 @@
   "fruit": "삭과, 10~11월(주황색 씨앗)",
   "habitat": "양지~그늘",
   "similar": [
-   "boxwood"
+   "boxwood",
+   "euonymus-alatus"
   ]
  },
  {
@@ -287,5 +288,32 @@
   "fruit": "붉은 열매(가을)",
   "habitat": "양지",
   "similar": []
+ },
+ {
+  "id": "euonymus-alatus",
+  "name": "화살나무",
+  "sci": "Euonymus alatus",
+  "type": "낙엽 관목",
+  "emoji": "🍃",
+  "seasons": [
+   "봄",
+   "여름",
+   "가을",
+   "겨울"
+  ],
+  "summary": "가지에 화살 깃 같은 코르크 날개가 달리고, 가을 단풍이 붉게 드는 나무입니다.",
+  "detail": "어린 가지에 2~4줄의 코르크질 날개가 붙어 있어 '화살나무'라 부릅니다. 늦봄에 연한 황록색 작은 꽃이 피고, 가을에는 잎이 붉게 물들며 붉은 열매가 열립니다. 잎이 진 겨울에는 가지의 날개 모양이 잘 보입니다.",
+  "tip": "잎 사이 가지를 살펴보면 갈색 코르크 날개가 세로로 붙어 있는 것을 볼 수 있어요.",
+  "toxic": "",
+  "photo": "photos/euonymus-alatus.jpg",
+  "cat": "관목",
+  "family": "노박덩굴과",
+  "bloom": "5~6월",
+  "flower": "연한 황록색",
+  "fruit": "삭과, 10월(붉은 씨앗)",
+  "habitat": "양지~반그늘",
+  "similar": [
+   "euonymus"
+  ]
  }
 ]
