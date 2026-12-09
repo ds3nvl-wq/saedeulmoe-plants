@@ -72,15 +72,23 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px;color:var(--sub);font-si
 .check input{width:24px;height:24px;flex:0 0 24px}
 .pbtn[aria-disabled=true]{background:var(--sub);cursor:not-allowed}
 .mail{font-weight:700;overflow-wrap:anywhere}
-.front{position:relative;overflow:hidden;background:var(--ink);margin:-32px -16px 0;border-radius:0}
-.front img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}
-.front .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(3,5,4,.84);color:#fff;padding:28px 20px 24px}
-.eyebrow{display:block;font-size:13px;letter-spacing:.14em;color:#D0CFCD;margin:0 0 10px}
-.front h1{color:#fff;margin:0 0 8px;font-size:32px;letter-spacing:-.02em;line-height:1.25;font-weight:600}
-.front p{margin:0 0 18px;color:#EDEDEB;max-width:30em}
-.btn-acc{display:inline-flex;align-items:center;min-height:48px;padding:6px 26px;background:#fff;color:var(--ink);border-radius:2px;letter-spacing:.02em;text-decoration:none;font-weight:700}
-.btn-acc:hover{background:var(--ln)}
-.btn-acc:focus-visible{outline-color:#fff;outline-offset:3px}
+.front{position:relative;overflow:hidden;background:#E0DBD5;margin:-32px -16px 0;border-radius:0;padding:36px 20px 0;display:flex;flex-direction:column;gap:24px}
+.front .lf{position:absolute;pointer-events:none;user-select:none}
+.front .lf-tr{top:0;right:0;width:32%;max-width:300px}
+.front .lf-l{left:0;top:30%;width:34px;opacity:.9}
+.front .sp{left:-46px;bottom:-14px;width:120px;z-index:2}
+.front .cap{position:relative;z-index:1;color:var(--ink);padding:0}
+.front .ph{position:relative;z-index:1;margin:0 -20px;border:0}
+.front .ph>img:first-child{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
+.eyebrow{display:block;font-size:13px;letter-spacing:.14em;color:var(--acc);margin:0 0 10px}
+.front h1{color:var(--ink);margin:0 0 10px;font-size:34px;letter-spacing:-.02em;line-height:1.25;font-weight:600}
+.front p{margin:0 0 20px;color:#3a3a38;max-width:30em}
+.front .btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn-acc{display:inline-flex;align-items:center;min-height:48px;padding:6px 28px;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:999px;letter-spacing:.02em;text-decoration:none;font-weight:700}
+.btn-acc:hover{background:var(--pri);border-color:var(--pri)}
+.btn-acc.o{background:transparent;color:var(--ink);font-style:italic}
+.btn-acc.o:hover{background:rgba(3,5,4,.08);border-color:var(--ink)}
+.btn-acc:focus-visible{outline-color:var(--pri);outline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
 .stats a,.stats div{flex:1 1 140px;background:transparent;border:0;border-top:2px solid var(--ink);border-radius:0;padding:12px 2px;text-decoration:none;color:var(--tx)}
 .stats a:hover{border-top-color:var(--pri)}
@@ -88,7 +96,12 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px;color:var(--sub);font-si
 .credit{font-size:15px;color:var(--sub);margin:8px 0 0}
 @media(min-width:768px){
 main{padding-top:56px}h1{font-size:44px}h2{font-size:26px;margin-top:80px}
-.front{margin:-56px calc(50% - 50vw) 0}.front img{aspect-ratio:21/9;max-height:78vh}.front h1{font-size:52px}.front .cap{left:0;right:auto;width:min(620px,100%);padding:40px 48px;bottom:48px;margin-left:max(16px,calc(50vw - 560px))}.eyebrow{font-size:14px}
+.front{margin:-56px calc(50% - 50vw) 0;flex-direction:row;align-items:center;gap:56px;padding:72px max(24px,calc(50vw - 560px)) 72px;min-height:560px}
+.front .cap{flex:1 1 46%}.front h1{font-size:52px}
+.front .ph{flex:1 1 54%;margin:0;border-radius:2px;box-shadow:0 18px 40px rgba(3,5,4,.18)}
+.front .ph>img:first-child{aspect-ratio:4/3;max-height:480px}
+.front .lf-tr{width:min(28vw,380px)}.front .lf-l{width:46px;top:38%}.front .sp{left:-60px;width:170px;bottom:-24px}
+.eyebrow{font-size:14px}
 body{padding-bottom:0}.tabs{display:none}
 .top nav.dt{display:flex;gap:4px}
 .top nav.dt a{color:var(--sub);text-decoration:none;min-height:48px;display:flex;align-items:center;padding:0 14px;border-bottom:2px solid transparent;font-size:15px}
@@ -132,7 +145,7 @@ function setView(html,title){A.innerHTML=`<div class="fade">${html}</div>`;docum
 
 function front(){
   const day=Math.floor(Date.now()/864e5);const t=P[day%P.length];const cs=curSeason();
-  setView(`<section class="front"><img src="photos/complex.jpg" alt="새들뫼휴먼시아 아파트 단지 전경"><div class="cap"><span class="eyebrow">대전 동구 대동 · 새들뫼휴먼시아</span><h1>우리 단지의 나무와 꽃</h1><p>산책길에서 만난 식물의 이름과 계절을 사진으로 찾아보세요.</p><a class="btn-acc" href="#/book">식물 둘러보기</a></div></section>
+  setView(`<section class="front"><img class="lf lf-tr" src="photos/leaf-tr.png" alt=""><img class="lf lf-l" src="photos/leaf-l.png" alt=""><div class="cap"><span class="eyebrow">대전 동구 대동 · 새들뫼휴먼시아</span><h1>우리 단지의 나무와 꽃</h1><p>산책길에서 만난 식물의 이름과 계절을 사진으로 찾아보세요.</p><div class="btns"><a class="btn-acc" href="#/book">식물 둘러보기</a><a class="btn-acc o" href="#/find">이름·꽃 색으로 찾기</a></div></div><figure class="ph"><img src="photos/complex.jpg" alt="새들뫼휴먼시아 아파트 단지 전경"><img class="lf sp" src="photos/sprig.png" alt=""></figure></section>
   <div class="stats"><div><b>${P.length}종</b>수록한 식물</div><a href="#/season?s=${cs}"><b>${cs}</b>지금 볼 수 있는 식물 보기</a><a href="#/find"><b>찾기</b>이름·꽃 색으로 찾기</a><a href="#/report"><b>제보</b>찾은 식물 사진 보내기</a></div>
   <h2>오늘의 식물</h2>
   <a class="hero" href="#/plant/${t.id}"><img src="${t.photo}" alt="${esc(t.name)} 사진"><div class="b"><div class="t">${esc(t.name)} <span class="sci">${esc(t.sci)}</span></div><p style="margin:4px 0">${esc(t.summary)}</p><p style="margin:0;color:var(--sub)">개화시기 ${esc(t.bloom)}</p></div></a>`);
