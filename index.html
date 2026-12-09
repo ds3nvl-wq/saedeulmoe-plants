@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>새들뫼휴먼시아 식물도감</title>
 <meta name="description" content="새들뫼휴먼시아 단지에서 만나는 식물을 사진으로 찾아보는 식물도감">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--bg:#F2F1EE;--sf:#fff;--tx:#030504;--sub:#5D5D5B;--pri:#034E25;--acc:#365153;--ln:#D0CFCD;--ink:#030504;
 --spring:#9B3560;--summer:#034E25;--autumn:#8A4B12;--winter:#365153;
+--ui:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
 --serif:"Noto Serif KR","Nanum Myeongjo",Batang,"Apple SD Gothic Neo",serif}
 *{box-sizing:border-box}
 html{font-size:17px}
@@ -22,7 +25,7 @@ a,button,input,select{transition:color 150ms,background-color 150ms,border-color
 .top a.brand{color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
 .top nav.dt{display:none}
 .tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(6,1fr);z-index:5}
-.tabs a{min-width:0;min-height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--sub);font-size:14px;font-weight:600;padding:4px;white-space:nowrap}
+.tabs a{font-family:var(--ui);letter-spacing:.01em;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--sub);font-size:14px;font-weight:550;padding:4px;white-space:nowrap}
 .tabs a[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
 main{max-width:1120px;margin:0 auto;padding:32px 16px 48px}
 h1{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.35;margin:0 0 8px;color:var(--ink)}
@@ -80,13 +83,13 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px;color:var(--sub);font-si
 .front .cap{position:relative;z-index:1;color:var(--ink);padding:0}
 .front .ph{position:relative;z-index:1;margin:0 -20px;border:0}
 .front .ph>img:first-child{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
-.eyebrow{display:block;font-size:13px;letter-spacing:.14em;color:var(--acc);margin:0 0 10px}
-.front h1{color:var(--ink);margin:0 0 10px;font-size:34px;letter-spacing:-.02em;line-height:1.25;font-weight:600}
+.eyebrow{font-family:var(--ui);display:block;font-size:13px;letter-spacing:.14em;color:var(--acc);margin:0 0 10px}
+.front h1{word-break:keep-all;color:var(--ink);margin:0 0 10px;font-size:30px;letter-spacing:-.02em;line-height:1.25;font-weight:600}
 .front p{margin:0 0 20px;color:#3a3a38;max-width:30em}
 .front .btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn-acc{display:inline-flex;align-items:center;min-height:48px;padding:6px 28px;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:999px;letter-spacing:.02em;text-decoration:none;font-weight:700}
+.btn-acc{font-family:var(--ui);display:inline-flex;align-items:center;min-height:48px;padding:6px 28px;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:999px;letter-spacing:.02em;text-decoration:none;font-weight:700}
 .btn-acc:hover{background:var(--pri);border-color:var(--pri)}
-.btn-acc.o{background:transparent;color:var(--ink);font-style:italic}
+.btn-acc.o{background:transparent;color:var(--ink)}
 .btn-acc.o:hover{background:rgba(3,5,4,.08);border-color:var(--ink)}
 .btn-acc:focus-visible{outline-color:var(--pri);outline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
@@ -94,19 +97,59 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px;color:var(--sub);font-si
 .stats a:hover{border-top-color:var(--pri)}
 .stats b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink)}
 .credit{font-size:15px;color:var(--sub);margin:8px 0 0}
+
+.search{display:flex;gap:8px;margin:0 0 18px;max-width:30em}
+.search input{flex:1;min-width:0;background:#fff;border:1px solid var(--ink);border-radius:999px;padding:8px 18px;min-height:48px;font:inherit}
+.search button{font-family:var(--ui);min-height:48px;padding:6px 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;font-weight:650;cursor:pointer}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sec-h a{font-family:var(--ui);font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 14px}
+.mini a{display:block;text-decoration:none;color:var(--tx)}
+.mini img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px;background:var(--ln)}
+.mini strong{display:block;font-family:var(--serif);margin-top:6px}
+.mini .ob{display:block;font-size:14px;color:var(--sub);line-height:1.5;margin-top:2px}
+.go{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.go a,.go div{display:block;border-top:2px solid var(--ink);padding:12px 2px;text-decoration:none;color:var(--tx)}
+.go a:hover{border-top-color:var(--pri)}
+.go b{display:block;font-family:var(--serif);font-size:19px}
+.go span{font-size:14px;color:var(--sub);line-height:1.5;display:block}
+.go .soon{opacity:.6}
+.course{background:#fff;border:1px solid var(--ln);border-radius:2px;padding:16px;text-decoration:none;color:var(--tx);display:block}
+.course:hover{border-color:var(--ink)}
+.course b{font-family:var(--serif);font-size:19px;display:block}
+.course span{display:block;color:var(--sub);font-size:14px;line-height:1.5;margin-top:4px}
+.courses{display:grid;grid-template-columns:1fr;gap:12px}
+.banner{background:var(--ink);color:#fff;border-radius:2px;padding:24px 20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.banner h3{font-family:var(--serif);font-size:22px;margin:0;font-weight:600}
+.banner p{margin:0;color:#e4e3e0}
+.banner .btn-acc{background:#fff;color:var(--ink);border-color:#fff}
+.guide{background:#fff;border:1px solid var(--ln);border-radius:2px;padding:18px 18px 8px}
+.guide ul{margin:0 0 10px;padding-left:1.2em}.guide li{margin:0 0 6px}
+.dp{margin:0 0 4px;font-family:var(--ui);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--acc)}
+.step{margin-top:40px}
+.step h2{margin:0 0 12px;font-size:20px}
+.mission{background:#EDF3EE;border-left:6px solid var(--pri);padding:14px 16px;border-radius:2px}
+.q-img{display:block;width:100%;max-height:60vh;aspect-ratio:4/3;object-fit:cover;border-radius:2px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opts button{font:inherit;font-family:var(--ui);min-height:52px;text-align:left;padding:8px 16px;background:#fff;border:1px solid var(--ink);border-radius:2px;cursor:pointer}
+.opts button.ok{background:#034E25;color:#fff}.opts button.no{background:#8A1C1C;color:#fff}
+.sheet td,.sheet th{border:1px solid #888;padding:8px;height:34px}.sheet table{border-top:0}
+.sheet .box{display:inline-block;width:16px;height:16px;border:1.5px solid #333;margin-right:4px;vertical-align:-3px}
+.pbtn,.chip{font-family:var(--ui)}
+@media print{.top,.tabs,footer,.noprint{display:none!important}body{background:#fff;padding:0}main{padding:0}}
 @media(min-width:768px){
-main{padding-top:56px}h1{font-size:44px}h2{font-size:26px;margin-top:80px}
+main{padding-top:56px}.mini{grid-template-columns:repeat(4,1fr)}.go{grid-template-columns:repeat(4,1fr)}.courses{grid-template-columns:repeat(4,1fr)}.banner{flex-direction:row;align-items:center;justify-content:space-between;padding:28px 36px}h1{font-size:44px}h2{font-size:26px;margin-top:80px}
 .front{margin:-56px calc(50% - 50vw) 0;flex-direction:row;align-items:center;gap:56px;padding:72px max(24px,calc(50vw - 560px)) 72px;min-height:560px}
-.front .cap{flex:1 1 46%}.front h1{font-size:52px}
+.front .cap{flex:1 1 46%}.front h1{font-size:42px}
 .front .ph{flex:1 1 54%;margin:0;border-radius:2px;box-shadow:0 18px 40px rgba(3,5,4,.18)}
 .front .ph>img:first-child{aspect-ratio:4/3;max-height:480px}
 .front .lf-tr{width:min(28vw,380px)}.front .lf-l{width:46px;top:38%}.front .sp{left:-60px;width:170px;bottom:-24px}
 .eyebrow{font-size:14px}
 body{padding-bottom:0}.tabs{display:none}
 .top nav.dt{display:flex;gap:4px}
-.top nav.dt a{color:var(--sub);text-decoration:none;min-height:48px;display:flex;align-items:center;padding:0 14px;border-bottom:2px solid transparent;font-size:15px}
+.top nav.dt a{font-family:var(--ui);font-weight:500;letter-spacing:.03em;color:var(--sub);text-decoration:none;min-height:56px;display:flex;align-items:center;padding:0 16px;border-bottom:2px solid transparent;font-size:15px}
 .top nav.dt a:hover{color:var(--ink)}
-.top nav.dt a[aria-current=page]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.top nav.dt a[aria-current=page]{color:var(--ink);font-weight:650;border-bottom-color:var(--ink)}
 .grid{grid-template-columns:repeat(3,1fr);gap:40px 24px}
 .detail{display:grid;grid-template-columns:45% 1fr;gap:24px;align-items:start}
 .hero{display:grid;grid-template-columns:1fr 1fr}.hero img{height:100%;aspect-ratio:auto}
@@ -125,6 +168,7 @@ h1{font-size:44px}
 <main id="app" tabindex="-1"></main>
 <footer>
   <p>식용·약용 목적으로 따라 하지 마세요. 이름이 확실하지 않은 식물은 "추정"으로 표시합니다. 사진은 관리자 또는 제보한 주민이 직접 촬영한 것이며, 설명은 계속 보완하며 전문가 검수를 거칩니다. <a href="admin.html" rel="nofollow">관리자</a></p>
+  <p><a href="#/about">도감 소개·식물 안전 안내</a> · <a href="#/sheet">관찰 활동지</a> · <a href="#/quiz">식물 퀴즈</a></p>
 </footer>
 <nav class="tabs" aria-label="하단 메뉴" id="tabs"></nav>
 <script>
@@ -143,19 +187,42 @@ function nav(h){
   document.getElementById("dtnav").innerHTML=mk();document.getElementById("tabs").innerHTML=mk()}
 function setView(html,title){A.innerHTML=`<div class="fade">${html}</div>`;document.title=(title?title+" · ":"")+"새들뫼휴먼시아 식물도감";scrollTo(0,0);A.focus({preventScroll:true})}
 
+function obs(p){return p.tip||"잎·꽃·열매의 모양과 색을 살펴보세요."}
+function mini(list){return `<div class="mini">${list.map(p=>`<a href="#/plant/${p.id}"><img src="${p.photo}" alt="${esc(p.name)} 사진" loading="lazy"><strong>${esc(p.name)}</strong><span class="sci">${esc(p.sci)}</span><span class="ob">${esc(p.summary)}</span><span class="ob"><b>관찰 포인트</b> ${esc(obs(p))}</span></a>`).join("")}</div>`}
+function colors(){const set=new Set();P.forEach(p=>(p.flower||"").split(/[,·/ ]+/).forEach(w=>{const m=w.match(/(흰|분홍|빨강|붉|노랑|황록|연두|자주|보라|주황)/);if(m)set.add({흰:'흰색',분홍:'분홍색',빨강:'빨간색',붉:'붉은색',노랑:'노란색',황록:'황록색',연두:'연두색',자주:'자주색',보라:'보라색',주황:'주황색'}[m[1]])}));return [...set]}
 function front(){
-  const day=Math.floor(Date.now()/864e5);const t=P[day%P.length];const cs=curSeason();
-  setView(`<section class="front"><img class="lf lf-tr" src="photos/leaf-tr.png" alt=""><img class="lf lf-l" src="photos/leaf-l.png" alt=""><div class="cap"><span class="eyebrow">대전 동구 대동 · 새들뫼휴먼시아</span><h1>우리 단지의 나무와 꽃</h1><p>산책길에서 만난 식물의 이름과 계절을 사진으로 찾아보세요.</p><div class="btns"><a class="btn-acc" href="#/book">식물 둘러보기</a><a class="btn-acc o" href="#/find">이름·꽃 색으로 찾기</a></div></div><figure class="ph"><img src="photos/complex.jpg" alt="새들뫼휴먼시아 아파트 단지 전경"><img class="lf sp" src="photos/sprig.png" alt=""></figure></section>
-  <div class="stats"><div><b>${P.length}종</b>수록한 식물</div><a href="#/season?s=${cs}"><b>${cs}</b>지금 볼 수 있는 식물 보기</a><a href="#/find"><b>찾기</b>이름·꽃 색으로 찾기</a><a href="#/report"><b>제보</b>찾은 식물 사진 보내기</a></div>
-  <h2>오늘의 식물</h2>
-  <a class="hero" href="#/plant/${t.id}"><img src="${t.photo}" alt="${esc(t.name)} 사진"><div class="b"><div class="t">${esc(t.name)} <span class="sci">${esc(t.sci)}</span></div><p style="margin:4px 0">${esc(t.summary)}</p><p style="margin:0;color:var(--sub)">개화시기 ${esc(t.bloom)}</p></div></a>`);
+  const cs=curSeason();const day=Math.floor(Date.now()/864e5);
+  const now=P.filter(p=>p.seasons.includes(cs));const pick=[];for(let i=0;i<now.length&&pick.length<4;i++)pick.push(now[(day+i)%now.length]);
+  const cnt=s=>P.filter(p=>p.seasons.includes(s)).length;
+  const courseCards=SEASONS.map(x=>{const l=P.filter(p=>p.seasons.includes(x));return `<a class="course" href="#/season?s=${x}"><b>${x} 산책 코스</b><span>볼 수 있는 식물 ${l.length}종<br>${l.slice(0,3).map(p=>esc(p.name)).join(" · ")} 외</span></a>`}).join("");
+  setView(`<section class="front"><img class="lf lf-tr" src="photos/leaf-tr.png" alt=""><img class="lf lf-l" src="photos/leaf-l.png" alt=""><div class="cap"><span class="eyebrow">대전 동구 대동 · 새들뫼휴먼시아</span><h1>우리 아파트 산책길에서 만나는 사계절 식물 도감</h1><p>주민도 학생도, 산책하며 바로 찾아보고 계절마다 다시 들러 보세요.</p>
+  <form class="search" id="hs" role="search"><input id="hq" type="search" aria-label="식물 이름·특징 검색" placeholder="식물 이름이나 특징을 검색해 보세요"><button type="submit">검색</button></form>
+  <div class="btns"><a class="btn-acc" href="#/book">전체 식물 보기</a><a class="btn-acc o" href="#/season?s=${cs}">오늘의 산책 코스</a></div></div><figure class="ph"><img src="photos/complex.jpg" alt="새들뫼휴먼시아 아파트 단지 전경"><img class="lf sp" src="photos/sprig.png" alt=""></figure></section>
+
+  <div class="sec-h"><h2>지금 눈에 띄는 식물 · ${cs}</h2><a href="#/season?s=${cs}">더 보기</a></div>${mini(pick)}
+
+  <h2>바로가기</h2><div class="go">
+  ${SEASONS.map(x=>`<a href="#/season?s=${x}"><b>${x}</b><span>계절 기준 · ${cnt(x)}종</span></a>`).join("")}
+  <a href="#/find"><b>꽃 색깔</b><span>${colors().join(" · ")||"색으로 찾기"}</span></a>
+  <a href="#/book?c=${encodeURIComponent("나무")}"><b>나무</b><span>${P.filter(p=>p.cat==="나무").length}종</span></a>
+  <a href="#/book?c=${encodeURIComponent("관목")}"><b>관목</b><span>${P.filter(p=>p.cat==="관목").length}종</span></a>
+  <div class="soon"><b>구역별 찾아보기</b><span>정문·동별·산책로·놀이터 구역은 위치를 조사한 뒤 열립니다.</span></div></div>
+
+  <h2>사계절 산책 코스</h2><div class="courses">${courseCards}</div>
+  <p class="lead" style="margin-top:10px">15분·30분 코스와 위치 안내는 단지 안을 직접 확인한 뒤 추가합니다.</p>
+
+  <h2>학생 참여 · 관찰 퀴즈</h2><div class="banner"><div><h3>우리 아파트 식물, 얼마나 알고 있나요?</h3><p>사진을 보고 이름을 맞혀 보고, 관찰 활동지로 계절 변화를 기록해 보세요.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn-acc" href="#/quiz">퀴즈 풀기</a><a class="btn-acc" href="#/sheet">관찰 활동지</a></div></div>
+
+  <h2>주민 제보 안내</h2><div class="guide"><p style="margin:0 0 8px">새로 보이는 식물이나 꽃이 핀 곳을 사진으로 알려 주세요. 관리자가 확인한 뒤 도감에 올립니다.</p>
+  <ul><li>식물을 꺾거나 뽑거나 열매를 따지 마세요. 사진으로만 남겨 주세요.</li><li>알레르기나 독성이 있을 수 있으니 만지거나 먹지 마세요.</li><li>사람 얼굴과 차량 번호판이 나오지 않게 찍어 주세요.</li></ul><p><a class="btn-acc" href="#/report">사진 제보하기</a> <a href="#/about">식물 안전 안내 보기</a></p></div>`);
+  document.getElementById("hs").onsubmit=e=>{e.preventDefault();location.hash="#/find?q="+encodeURIComponent(document.getElementById("hq").value)}
 }
 function home(){
   const day=Math.floor(Date.now()/864e5);const t=P[day%P.length];const cs=curSeason();
   const now=P.filter(p=>p.seasons.includes(cs));const recent=P.slice(-4).reverse();
-  setView(`<h1>우리 단지의 식물</h1><p class="lead">산책하다 만난 식물의 이름과 특징을 찾아보세요.</p>
+  setView(`<h1>오늘의 관찰 식물</h1><p class="lead">계절과 시기에 맞춰 눈여겨볼 식물입니다.</p>
   <h2 style="margin-top:0">오늘의 식물</h2>
-  <a class="hero" href="#/plant/${t.id}"><img src="${t.photo}" alt="${esc(t.name)} 사진"><div class="b"><div class="t">${esc(t.name)} <span class="sci">${esc(t.sci)}</span></div><p style="margin:4px 0">${esc(t.summary)}</p><p style="margin:0;color:var(--sub)">개화시기 ${esc(t.bloom)}</p></div></a>
+  <a class="hero" href="#/plant/${t.id}"><img src="${t.photo}" alt="${esc(t.name)} 사진"><div class="b"><div class="t">${esc(t.name)} <span class="sci">${esc(t.sci)}</span></div><p style="margin:4px 0">${esc(t.summary)}</p><p style="margin:0;color:var(--sub)">개화시기 ${esc(t.bloom)}</p><p class="mission" style="margin:10px 0 0"><b>오늘의 관찰 미션</b> ${esc(obs(t))}</p></div></a>
   <div class="sec"><form id="sf" role="search"><label for="q">식물 이름 검색</label><div class="row" style="margin:0"><div><input id="q" type="search" placeholder="예: 소나무"></div><div style="flex:0 0 auto"><button class="pbtn" type="submit">찾기</button></div></div></form></div>
   <h2>지금(${cs})에 볼 수 있는 식물</h2>${grid(now)}
   <h2>최근 등록한 식물</h2>${grid(recent)}`);
@@ -189,23 +256,62 @@ function book(params){
 
 function season(params){
   const s=params.get("s")||curSeason();
-  setView(`<h1>계절별 식물</h1><p class="lead">계절을 고르면 그때 볼 수 있는 식물을 보여 줍니다.</p>
+  setView(`<h1>계절별 식물 · 산책 코스</h1><p class="lead">계절을 고르면 그 계절 산책길에서 볼 수 있는 식물을 보여 줍니다.</p>
   <div class="chips" role="group" aria-label="계절">${SEASONS.map(x=>`<button class="chip" aria-pressed="${x===s}" data-s="${x}">${x}</button>`).join("")}</div>
-  <h2 style="margin-top:0">${s}에 볼 수 있는 식물</h2>${grid(P.filter(p=>p.seasons.includes(s)))}`,"계절별 식물");
+  <h2 style="margin-top:0">${s} 산책 코스</h2><p class="lead">이 계절에 볼 수 있는 식물 ${P.filter(p=>p.seasons.includes(s)).length}종입니다. 걸으며 하나씩 찾아보세요. 소요 시간과 위치 안내는 현장 확인 후 추가합니다.</p>${grid(P.filter(p=>p.seasons.includes(s)))}<p style="margin-top:32px"><a class="btn-acc" href="#/sheet">관찰 활동지 인쇄하기</a> <a class="btn-acc o" href="#/quiz">식물 퀴즈 풀기</a></p>`,"계절별 식물");
   A.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{location.hash="#/season?s="+encodeURIComponent(b.dataset.s)});
 }
 
 function plant(id){
   const p=P.find(x=>x.id===id);if(!p){location.hash="#/book";return}
   const sim=p.similar.map(i=>P.find(x=>x.id===i)).filter(Boolean);
+  const safe=p.toxic?esc(p.toxic):"독성 여부는 확인되지 않았습니다.";
   setView(`<p><a href="#/book">← 도감으로</a></p><div class="detail"><div><img class="big" src="${p.photo}" alt="${esc(p.name)} 사진"></div>
-  <div><h1>${esc(p.name)}</h1><p class="sci" style="margin:0 0 8px">${esc(p.sci)}</p><div>${p.seasons.map(tag).join("")}</div>
-  <p>${esc(p.summary)}</p>
-  <table><tbody><tr><th scope="row">개화시기</th><td>${esc(p.bloom)}</td></tr><tr><th scope="row">꽃 색</th><td>${esc(p.flower)}</td></tr><tr><th scope="row">열매</th><td>${esc(p.fruit)}</td></tr><tr><th scope="row">생육환경</th><td>${esc(p.habitat)}</td></tr></tbody></table>
-  ${p.toxic?`<div class="warn"><b>주의</b><br>${esc(p.toxic)}</div>`:""}
-  <details><summary>더 보기 (학명·과·특징)</summary><table><tbody><tr><th scope="row">학명</th><td><span class="sci">${esc(p.sci)}</span></td></tr><tr><th scope="row">과</th><td>${esc(p.family)}</td></tr><tr><th scope="row">분류</th><td>${esc(p.type)}</td></tr></tbody></table><p>${esc(p.detail)}</p><p><b>찾아보기 팁</b> ${esc(p.tip)}</p></details></div></div>
+  <div><h1>${esc(p.name)}</h1><p class="sci" style="margin:0 0 8px">${esc(p.sci)}</p>
+  <section class="step" style="margin-top:12px"><p class="dp">① 한눈에 보는 요약</p><div>${p.seasons.map(tag).join("")}</div><p>${esc(p.summary)}</p>
+  <table><tbody><tr><th scope="row">분류</th><td>${esc(p.cat)} · ${esc(p.type)}</td></tr><tr><th scope="row">볼 수 있는 때</th><td>${p.seasons.join(" · ")}</td></tr><tr><th scope="row">개화시기</th><td>${esc(p.bloom)}</td></tr></tbody></table></section>
+  <section class="step"><p class="dp">② 생김새 특징</p><table><tbody><tr><th scope="row">꽃</th><td>${esc(p.flower)}</td></tr><tr><th scope="row">열매</th><td>${esc(p.fruit)}</td></tr><tr><th scope="row">생육환경</th><td>${esc(p.habitat)}</td></tr><tr><th scope="row">과</th><td>${esc(p.family)}</td></tr></tbody></table><p>${esc(p.detail)}</p></section>
+  <section class="step"><p class="dp">③ 학생 관찰 미션</p><div class="mission"><b>찾아보세요!</b> ${esc(obs(p))}<br><span style="font-size:15px;color:var(--sub)">잎·꽃·열매의 색과 모양을 그림이나 사진으로 기록해 보세요. <a href="#/sheet">관찰 활동지</a></span></div></section>
+  <section class="step"><p class="dp">④ 주의할 점</p><div class="warn" style="margin-top:0"><b>주의</b><br>${safe}<br>식물을 꺾거나 뽑거나 열매를 따지 말고, 입에 넣지 마세요. 알레르기가 있으면 만지기 전에 조심하세요.</div></section></div></div>
   ${(p.gallery||[]).length?`<h2>주민이 찍은 사진</h2><div class="grid">${p.gallery.map(g=>`<figure style="margin:0"><img src="${esc(g.photo)}" alt="${esc(p.name)} 주민 제보 사진" loading="lazy" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px"><figcaption class="sci" style="font-style:normal;margin-top:6px">${esc(g.by||"주민")}${g.date?" · "+esc(g.date):""}${g.place?" · "+esc(g.place):""}</figcaption></figure>`).join("")}</div>`:""}
   ${sim.length?`<h2>비슷한 식물</h2>${grid(sim)}`:""}`,p.name);
+}
+
+function quiz(params){
+  const lv=params.get("l")||"쉬움";
+  const pool=[...P].sort(()=>Math.random()-.5).slice(0,Math.min(10,P.length));
+  let i=0,score=0;
+  function qOf(p){
+    if(lv==="쉬움"){const opts=[p,...[...P].filter(x=>x.id!==p.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+      return {img:p.photo,q:"이 식물의 이름은 무엇일까요?",opts:opts.map(o=>o.name),ans:p.name,exp:`${p.name} · ${p.summary}`}}
+    const sea=SEASONS[Math.floor(Math.random()*4)],yes=p.seasons.includes(sea);
+    return {img:p.photo,q:`${p.name}은(는) ${sea}에 볼 수 있다. 맞을까요?`,opts:["O","X"],ans:yes?"O":"X",exp:`${p.name}: ${p.seasons.join("·")}에 볼 수 있어요.`}}
+  function draw(){
+    if(i>=pool.length){setView(`<h1>퀴즈 결과</h1><p style="font-size:28px;font-family:var(--serif)">${pool.length}문제 중 ${score}문제 맞혔어요!</p><p><a class="btn-acc" href="#/quiz?l=${encodeURIComponent(lv)}">다시 풀기</a> <a class="btn-acc o" href="#/book">도감 보기</a></p>`,"퀴즈");return}
+    const q=qOf(pool[i]);
+    setView(`<p class="dp">${lv} · ${i+1} / ${pool.length}</p><h1 style="font-size:24px">${q.q}</h1><img class="q-img" src="${q.img}" alt="퀴즈 사진"><div class="opts">${q.opts.map(o=>`<button>${esc(o)}</button>`).join("")}</div><p id="fb" role="status" class="lead" style="margin-top:14px"></p>`,"퀴즈");
+    const bs=[...A.querySelectorAll(".opts button")];
+    bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>{x.disabled=true;if(x.textContent===q.ans)x.classList.add("ok")});
+      if(b.textContent===q.ans)score++;else b.classList.add("no");
+      document.getElementById("fb").innerHTML=(b.textContent===q.ans?"정답! ":"아쉬워요. ")+esc(q.exp)+`<br><button class="pbtn" id="nx" style="margin-top:10px">${i+1<pool.length?"다음 문제":"결과 보기"}</button>`;
+      document.getElementById("nx").onclick=()=>{i++;draw()};document.getElementById("nx").focus()})}
+  setView(`<h1>우리 아파트 식물 퀴즈</h1><p class="lead">난이도를 고르세요. 문제는 도감 사진에서 무작위로 나옵니다.</p><div class="chips">${["쉬움","보통"].map(x=>`<button class="chip" data-l="${x}" aria-pressed="${x===lv}">${x}</button>`).join("")}</div><p class="lead">쉬움: 사진 보고 이름 고르기 · 보통: 계절 O/X</p><button class="pbtn" id="st">시작하기</button>`,"퀴즈");
+  A.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{location.hash="#/quiz?l="+encodeURIComponent(b.dataset.l)});
+  document.getElementById("st").onclick=draw;
+}
+
+function sheet(){
+  setView(`<div class="sheet"><p class="noprint"><button class="pbtn" onclick="print()">인쇄하기</button></p>
+  <h1>우리 아파트 식물 관찰 활동지</h1><p>이름: ____________ 날짜: ____________ 관찰한 곳: ____________</p>
+  <table><thead><tr><th>식물 이름</th><th>잎·꽃·열매 그림</th><th>새싹</th><th>개화</th><th>단풍</th><th>낙엽</th></tr></thead><tbody>${Array.from({length:6},()=>`<tr><td style="width:18%"></td><td style="height:90px"></td>${"<td style='width:9%;text-align:center'><span class='box'></span></td>".repeat(4)}</tr>`).join("")}</tbody></table>
+  <p style="margin-top:14px"><b>느낀 점·궁금한 점</b></p><div style="border:1px solid #888;height:90px"></div>
+  <p class="noprint lead" style="margin-top:12px">같은 식물을 계절마다 다시 보고 새싹·개화·단풍·낙엽을 비교해 기록해 보세요.</p></div>`,"관찰 활동지");
+}
+
+function about(){
+  setView(`<h1>도감 소개</h1><p>새들뫼휴먼시아 식물도감은 단지 산책길에서 만나는 식물을 주민과 학생이 함께 찾아보고 기록하려고 만든 도감입니다. 사진은 관리자 또는 제보한 주민이 직접 촬영한 것이며, 설명은 계속 보완하고 전문가 검수를 거칩니다.</p>
+  <h2>식물 안전 안내</h2><div class="guide"><ul><li>식물을 꺾거나 뽑거나 열매를 따지 마세요. 사진과 눈으로만 관찰해 주세요.</li><li>식용·약용으로 먹거나 따라 하지 마세요.</li><li>독성이 있거나 알레르기를 일으킬 수 있는 식물이 있습니다. 도감의 "주의할 점"을 확인하세요.</li><li>어린이는 어른과 함께 관찰하고, 관찰 후 손을 씻어 주세요.</li><li>이름이 확실하지 않은 식물은 "추정"으로 표시합니다.</li></ul></div>
+  <h2>참여하기</h2><p><a class="btn-acc" href="#/report">식물 사진 제보</a> <a class="btn-acc o" href="#/quiz">식물 퀴즈</a></p>`,"도감 소개");
 }
 
 function report(){
@@ -220,6 +326,7 @@ function report(){
   <div class="check" role="group" aria-label="보내기 전 확인"><label><input type="checkbox" class="ck"> 직접 촬영한 사진입니다.</label><label><input type="checkbox" class="ck"> 사람 얼굴과 차량 번호판이 나오지 않았습니다.</label><label><input type="checkbox" class="ck"> 승인 후 도감에 공개되는 것에 동의합니다.</label></div>
   <a id="go" class="pbtn" role="button" aria-disabled="true" href="#/report">메일 쓰기</a>
   <p class="lead" id="gm" role="status" style="margin-top:8px">세 가지를 모두 체크하면 버튼이 켜집니다.</p>
+  <h2>단지 내 팻말·조경 관리 건의</h2><p>식물 팻말이 필요하거나 조경 관리가 필요한 곳이 있으면 <a href="mailto:${MAIL}?subject=${encodeURIComponent('[건의] 팻말·조경 관리')}&body=${encodeURIComponent('위치: \n내용: \n')}">건의 메일 쓰기</a>로 알려 주세요.</p>
   <h2>안내</h2><ul class="steps"><li>사진은 장당 10MB 이하, 3장까지 보내 주세요.</li><li>식물 이름을 모르면 "모름"이라고 적어 주세요. 관리자가 확인해서 이름을 붙입니다.</li><li>받는 개인정보는 닉네임과 선택 연락처뿐이며, 제보 처리에만 쓰고 사이트에 공개하지 않습니다.</li><li>검수 전 제보와 이름이 확인되지 않은 식물, 얼굴·번호판이 보이는 사진은 공개하지 않습니다.</li><li>메일은 직접 보내는 방식이라 보낸 사람이 입력한 내용이 그대로 전달됩니다. 처리 상황은 따로 알려 드리지 못할 수 있습니다.</li></ul>`,"사진 제보");
   const cks=[...A.querySelectorAll(".ck")],go=document.getElementById("go"),gm=document.getElementById("gm");
   function upd(){const ok=cks.every(c=>c.checked);go.setAttribute("aria-disabled",ok?"false":"true");go.setAttribute("href",ok?href:"#/report");gm.textContent=ok?"메일 창이 열리면 사진을 첨부해 주세요.":"세 가지를 모두 체크하면 버튼이 켜집니다."}
@@ -228,9 +335,9 @@ function report(){
 }
 function route(){
   const raw=location.hash||"#/";const [path,qs]=raw.split("?");const params=new URLSearchParams(qs||"");
-  nav(["#/find","#/book","#/season","#/home","#/report"].includes(path)?path:path.startsWith("#/plant/")?"#/book":"#/");
+  nav(["#/find","#/book","#/season","#/home","#/report"].includes(path)?path:path.startsWith("#/plant/")?"#/book":["#/quiz","#/sheet"].includes(path)?"#/season":path==="#/about"?"#/report":"#/");
   if(path.startsWith("#/plant/"))plant(decodeURIComponent(path.slice(8)));
-  else if(path==="#/find")find(params);else if(path==="#/book")book(params);else if(path==="#/season")season(params);else if(path==="#/home")home();else if(path==="#/report")report();else front();
+  else if(path==="#/find")find(params);else if(path==="#/book")book(params);else if(path==="#/season")season(params);else if(path==="#/home")home();else if(path==="#/report")report();else if(path==="#/quiz")quiz(params);else if(path==="#/sheet")sheet();else if(path==="#/about")about();else front();
 }
 addEventListener("hashchange",route);
 fetch("plants.json").then(r=>r.json()).then(d=>{P=d;route()}).catch(()=>{A.innerHTML="<p class='empty'>자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>"});
