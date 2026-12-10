@@ -162,7 +162,8 @@
   "fruit": "삭과",
   "habitat": "양지",
   "similar": [
-   "royal-azalea"
+   "royal-azalea",
+   "jasanhong"
   ]
  },
  {
@@ -315,5 +316,154 @@
   "similar": [
    "euonymus"
   ]
+ },
+ {
+  "id": "crape-myrtle",
+  "name": "배롱나무",
+  "sci": "Lagerstroemia indica",
+  "type": "낙엽 소교목",
+  "emoji": "🍃",
+  "seasons": [
+   "여름",
+   "가을",
+   "겨울",
+   "봄"
+  ],
+  "summary": "여름 내내 붉은 꽃이 피고 매끈한 줄기가 눈에 띄는 나무입니다.",
+  "detail": "7~9월에 진분홍·붉은 꽃이 오래 피어 '백일홍나무'라고도 부릅니다. 줄기껍질이 벗겨져 매끈하고 얼룩무늬가 생깁니다.",
+  "tip": "여름 꽃과 겨울의 매끈한 줄기를 비교해 보세요.",
+  "toxic": "",
+  "photo": "photos/crape-myrtle.jpg",
+  "cat": "나무",
+  "family": "부처꽃과",
+  "bloom": "7~9월",
+  "flower": "진분홍·붉은색",
+  "fruit": "삭과, 10월 무렵",
+  "habitat": "양지",
+  "similar": []
+ },
+ {
+  "id": "chrysanthemum-zawadskii",
+  "name": "구절초",
+  "sci": "Chrysanthemum zawadskii",
+  "type": "여러해살이풀",
+  "emoji": "🍃",
+  "seasons": [
+   "가을"
+  ],
+  "summary": "가을에 흰색~연분홍 꽃이 피는 들국화 종류입니다.",
+  "detail": "9~11월에 줄기 끝에 지름 5~6cm의 꽃이 피며, 잎은 깃꼴로 갈라집니다. 비슷한 쑥부쟁이·들국화류와 헷갈리기 쉬워 꽃과 잎 모양을 함께 보세요.",
+  "tip": "잎이 깃꼴로 깊게 갈라졌는지 살펴보세요.",
+  "toxic": "",
+  "photo": "photos/chrysanthemum-zawadskii.jpg",
+  "cat": "초본",
+  "family": "국화과",
+  "bloom": "9~11월",
+  "flower": "흰색~연분홍",
+  "fruit": "수과",
+  "habitat": "양지",
+  "similar": []
+ },
+ {
+  "id": "hosta-plantaginea",
+  "name": "옥잠화",
+  "sci": "Hosta plantaginea",
+  "type": "여러해살이풀",
+  "emoji": "🍃",
+  "seasons": [
+   "여름",
+   "봄",
+   "가을"
+  ],
+  "summary": "넓은 잎 사이로 흰 나팔꽃이 피는 그늘 화단의 풀입니다.",
+  "detail": "큰 심장형 잎이 뭉쳐나고, 8~9월에 향기가 있는 흰 꽃이 저녁에 핍니다.",
+  "tip": "그늘진 화단에서 넓은 잎과 흰 꽃대를 찾아보세요.",
+  "toxic": "",
+  "photo": "photos/hosta-plantaginea.jpg",
+  "cat": "초본",
+  "family": "백합과(또는 비짜루과)",
+  "bloom": "8~9월",
+  "flower": "흰색",
+  "fruit": "삭과",
+  "habitat": "반그늘~그늘",
+  "similar": []
+ },
+ {
+  "id": "liriope",
+  "name": "맥문동",
+  "sci": "Liriope muscari",
+  "type": "상록 여러해살이풀",
+  "emoji": "🍃",
+  "seasons": [
+   "여름",
+   "가을",
+   "겨울",
+   "봄"
+  ],
+  "summary": "가늘고 긴 잎이 사철 푸르고, 여름에 보랏빛 꽃이삭이 올라옵니다.",
+  "detail": "나무 그늘 아래 지피식물로 많이 심습니다. 5~8월에 연보라색 꽃이 이삭 모양으로 피고, 가을에는 검은 열매가 맺힙니다.",
+  "tip": "나무 밑 그늘에서 길쭉한 잎 무더기를 찾아보세요.",
+  "toxic": "",
+  "photo": "photos/liriope.jpg",
+  "cat": "초본",
+  "family": "백합과(또는 비짜루과)",
+  "bloom": "5~8월",
+  "flower": "연보라색",
+  "fruit": "검은 보라색 열매, 10월",
+  "habitat": "반그늘~그늘",
+  "similar": []
+ },
+ {
+  "id": "jasanhong",
+  "name": "자산홍",
+  "sci": "Rhododendron indicum 'Chinzan'",
+  "type": "상록~반상록 관목",
+  "emoji": "🍃",
+  "seasons": [
+   "봄",
+   "여름",
+   "가을",
+   "겨울"
+  ],
+  "summary": "봄에 진분홍 꽃이 화단을 뒤덮는 철쭉류 관목입니다.",
+  "detail": "4~5월에 진한 분홍색 꽃이 무리 지어 핍니다. 영산홍·철쭉과 비슷해 꽃 색과 잎 모양을 비교해 보세요.",
+  "tip": "영산홍·철쭉과 꽃 색을 비교해 보세요.",
+  "toxic": "",
+  "photo": "photos/jasanhong.jpg",
+  "cat": "관목",
+  "family": "진달래과",
+  "bloom": "4~5월",
+  "flower": "진분홍색",
+  "fruit": "삭과",
+  "habitat": "양지~반그늘",
+  "similar": [
+   "yeongsanhong",
+   "royal-azalea"
+  ]
+ },
+ {
+  "id": "arborvitae",
+  "name": "측백나무",
+  "sci": "Platycladus orientalis",
+  "type": "상록 침엽 교목",
+  "emoji": "🍃",
+  "seasons": [
+   "봄",
+   "여름",
+   "가을",
+   "겨울"
+  ],
+  "summary": "납작하게 겹친 비늘잎이 사철 푸른 나무로 울타리에 많이 쓰입니다.",
+  "detail": "잎이 부채처럼 납작한 가지에 비늘 모양으로 붙고, 작은 솔방울 같은 구과가 열립니다.",
+  "tip": "잎이 부채처럼 납작하게 퍼진 가지를 찾아보세요.",
+  "toxic": "",
+  "photo": "photos/arborvitae.jpg",
+  "cat": "나무",
+  "family": "측백나무과",
+  "bloom": "4월",
+  "flower": "눈에 띄지 않는 작은 꽃",
+  "fruit": "구과, 9~10월",
+  "habitat": "양지",
+  "similar": []
  }
 ]
