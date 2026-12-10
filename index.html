@@ -234,8 +234,9 @@ function home(){
 function find(params){
   const st={q:params.get("q")||"",season:params.get("s")||"",cat:params.get("c")||"",color:params.get("f")||""};
   const cats=[...new Set(P.map(p=>p.cat))];
-  setView(`<h1>식물 찾기</h1><p class="lead">이름이나 특징으로 찾아보세요.</p>
-  <div class="row"><div><label for="q">이름</label><input id="q" type="search" placeholder="국명 또는 학명" value="${esc(st.q)}"></div>
+  setView(`<h1>식물 찾기</h1><p class="lead">식물 이름이나 특징(꽃 색, 계절, 열매 등)을 입력해 찾아보세요.</p>
+  <div class="row"><div style="flex-basis:100%"><label for="q">탐색창</label><input id="q" type="search" autocomplete="off" placeholder="예: 소나무, 분홍, 붉은 열매, 가을" value="${esc(st.q)}" style="font-size:18px;border:1px solid var(--ink);border-radius:999px;padding:8px 20px;background:#fff"></div></div>
+  <div class="row">
   <div><label for="c">분류</label><select id="c"><option value="">전체</option>${cats.map(c=>`<option ${c===st.cat?"selected":""}>${c}</option>`).join("")}</select></div>
   <div><label for="s">볼 수 있는 계절</label><select id="s"><option value="">전체</option>${SEASONS.map(c=>`<option ${c===st.season?"selected":""}>${c}</option>`).join("")}</select></div>
   <div><label for="f">꽃 색 (예: 흰색, 분홍)</label><input id="f" type="search" value="${esc(st.color)}"></div></div>
@@ -243,9 +244,11 @@ function find(params){
   const q=document.getElementById("q"),c=document.getElementById("c"),s=document.getElementById("s"),f=document.getElementById("f");
   function draw(){
     const k=q.value.trim().toLowerCase(),fc=f.value.trim();
-    const r=P.filter(p=>(!k||(p.name+p.sci).toLowerCase().includes(k))&&(!c.value||p.cat===c.value)&&(!s.value||p.seasons.includes(s.value))&&(!fc||p.flower.includes(fc)));
+    const hay=p=>[p.name,p.sci,p.summary,p.detail,p.tip,p.flower,p.fruit,p.bloom,p.family,p.cat,p.type,p.habitat,p.seasons.join(" ")].join(" ").toLowerCase();
+    const toks=k.split(/\s+/).filter(Boolean);
+    const r=P.filter(p=>(!toks.length||toks.every(t=>hay(p).includes(t)))&&(!c.value||p.cat===c.value)&&(!s.value||p.seasons.includes(s.value))&&(!fc||p.flower.includes(fc)));
     document.getElementById("cnt").textContent=r.length+"종";document.getElementById("res").innerHTML=grid(r)}
-  [q,c,s,f].forEach(e=>e.addEventListener("input",draw));draw();
+  [q,c,s,f].forEach(e=>e.addEventListener("input",draw));draw();q.focus({preventScroll:true});
 }
 
 function book(params){
