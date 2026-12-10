@@ -620,7 +620,33 @@
   "fruit": "수과, 9~11월",
   "habitat": "양지",
   "similar": [
-   "coreopsis"
+   "coreopsis",
+   "cosmos"
+  ]
+ },
+ {
+  "id": "cosmos",
+  "name": "코스모스",
+  "sci": "Cosmos bipinnatus",
+  "type": "한해살이풀",
+  "emoji": "🌸",
+  "seasons": [
+   "여름",
+   "가을"
+  ],
+  "summary": "가을 길가와 꽃밭을 분홍·흰색으로 물들이는 대표적인 가을꽃입니다.",
+  "detail": "7~10월에 분홍·흰색·진분홍 꽃이 피며, 잎은 실처럼 가늘게 갈라집니다. 씨앗으로 번지며 서리가 내리면 시듭니다.",
+  "tip": "실처럼 가늘게 갈라진 잎과 꽃잎 8장을 세어 보세요.",
+  "toxic": "",
+  "photo": "photos/cosmos.jpg",
+  "cat": "일년생",
+  "family": "국화과",
+  "bloom": "7~10월",
+  "flower": "분홍·흰색·진분홍",
+  "fruit": "수과, 10~11월",
+  "habitat": "양지",
+  "similar": [
+   "cosmos-sulphureus"
   ]
  }
 ]
