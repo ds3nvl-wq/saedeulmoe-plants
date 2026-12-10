@@ -465,5 +465,88 @@
   "fruit": "구과, 9~10월",
   "habitat": "양지",
   "similar": []
+ },
+ {
+  "id": "spiraea",
+  "name": "조팝나무",
+  "sci": "Spiraea prunifolia f. simpliciflora",
+  "type": "낙엽 관목",
+  "emoji": "🍃",
+  "seasons": [
+   "봄",
+   "여름",
+   "가을",
+   "겨울"
+  ],
+  "summary": "봄에 가느다란 가지마다 흰 꽃이 눈처럼 덮이는 관목입니다.",
+  "detail": "4~5월에 작은 흰 꽃이 가지를 따라 촘촘히 달려 마치 튀긴 좁쌀 같다고 '조팝'이라 부릅니다. 가지가 아치형으로 늘어집니다.",
+  "tip": "봄에 가지 전체가 흰 꽃으로 덮인 모습을 찾아보세요.",
+  "toxic": "",
+  "photo": "photos/spiraea.jpg",
+  "cat": "관목",
+  "family": "장미과",
+  "bloom": "4~5월",
+  "flower": "흰색",
+  "fruit": "골돌과, 9~10월",
+  "habitat": "양지",
+  "similar": []
+ },
+ {
+  "id": "weigela",
+  "name": "병꽃나무",
+  "sci": "Weigela subsessilis",
+  "type": "낙엽 관목",
+  "emoji": "🍃",
+  "seasons": [
+   "봄",
+   "여름",
+   "가을",
+   "겨울"
+  ],
+  "summary": "병 모양의 꽃이 피고, 꽃 색이 연두에서 붉게 변하는 관목입니다.",
+  "detail": "4~5월에 깔때기(병) 모양의 꽃이 피며, 피면서 색이 바뀝니다. 정원에는 진분홍 개량종도 많이 심습니다.",
+  "tip": "같은 가지에서 꽃 색이 다른 것을 찾아보세요.",
+  "toxic": "",
+  "photo": "photos/weigela.jpg",
+  "cat": "관목",
+  "family": "인동과",
+  "bloom": "4~5월",
+  "flower": "연노랑~진분홍·붉은색",
+  "fruit": "삭과, 9~10월",
+  "habitat": "양지~반그늘",
+  "similar": []
+ },
+ {
+  "id": "horse-chestnut",
+  "name": "마로니에",
+  "sci": "Aesculus hippocastanum",
+  "type": "낙엽 교목",
+  "emoji": "🍃",
+  "seasons": [
+   "봄",
+   "여름",
+   "가을",
+   "겨울"
+  ],
+  "summary": "손바닥 모양 큰 잎과 원뿔형 흰 꽃, 밤 닮은 열매가 특징인 큰 나무입니다.",
+  "detail": "잎이 5~7장으로 갈라진 손바닥 모양이며, 5월에 곧게 선 원뿔형 흰 꽃송이가 핍니다. 가을에 가시 있는 둥근 열매 속에서 밤 같은 씨앗이 나옵니다. 씨앗은 먹을 수 없습니다.",
+  "tip": "여름 잎과 가을 열매를 비교해 보세요. 열매를 줍거나 먹지 마세요.",
+  "toxic": "씨앗에 독성 성분이 있어 먹으면 안 됩니다.",
+  "photo": "photos/horse-chestnut.jpg",
+  "cat": "나무",
+  "family": "칠엽수과",
+  "bloom": "5~6월",
+  "flower": "흰색(붉은 반점)",
+  "fruit": "삭과, 9~10월",
+  "habitat": "양지",
+  "similar": [],
+  "gallery": [
+   {
+    "photo": "photos/community/horse-chestnut-fruit.jpg",
+    "by": "관리자",
+    "date": "",
+    "place": "열매"
+   }
+  ]
  }
 ]
