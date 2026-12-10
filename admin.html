@@ -81,7 +81,7 @@ function list(){
 async function del(i){const p=PL[i];
   if(!await ask(`"${p.name}"을(를) 삭제할까요?\n저장하기 전에는 사이트에 반영되지 않습니다.`,"삭제"))return;
   const rm=await ask("사진 파일도 함께 삭제할까요?","사진도 삭제","목록에서만 삭제");
-  if(rm&&p.photo.startsWith("photos/")){DELPHOTOS.push(p.photo);(p.seasonal||[]).forEach(x=>DELPHOTOS.push(x.photo))}
+  if(rm&&p.photo.startsWith("photos/")){DELPHOTOS.push(p.photo);(p.extra||[]).forEach(x=>DELPHOTOS.push(x))}
   PL.splice(i,1);DIRTY=true;SEL=null;$("#ed").innerHTML="";main2()}
 function main2(){const h=$("#app h2");if(h)h.textContent="식물 "+PL.length+"종";list()}
 function edit(){
@@ -99,24 +99,22 @@ function edit(){
   ${f("similar","비슷한 식물 ID (쉼표로 구분)")}
   <label>사진</label><img class="thumb" id="th" alt="현재 사진" src="${esc(PHOTOS[p.photo]?PHOTOS[p.photo].url:p.photo)}">
   <input type="file" id="ph" accept="image/*" style="margin-top:8px"><p class="note">직접 촬영한 사진만 올리세요. 사람 얼굴과 차량 번호판이 보이면 안 됩니다. 긴 변 1000px, 약 1MB 이하로 자동으로 줄입니다.</p>
-  <label style="margin-top:16px">계절별 사진 (최대 3장)</label>
-  <p class="note">같은 식물의 계절 변화를 보여 주는 사진을 계절을 골라 추가합니다. 식물 상세 화면의 "계절별 모습"에 봄→겨울 순서로 나옵니다.</p>
-  <div id="sl"></div><button type="button" id="sadd">+ 계절 사진 추가</button>
+  <label style="margin-top:16px">추가 사진 (최대 3장)</label>
+  <p class="note">대표 사진 외에 같은 식물의 다른 사진(꽃, 잎, 열매 등)을 3장까지 추가합니다. 식물 상세 화면의 "사진 더 보기"에 나옵니다.</p>
+  <div id="sl"></div><button type="button" id="sadd">+ 사진 추가</button>
   <p class="err" id="ee"></p>
   <button class="pri" id="ok">${n?"추가":"수정 내용 적용"}</button> <button id="cn">닫기</button></div>`;
   let newPhoto=null;
-  const SL=(p.seasonal||[]).map(x=>({...x}));const SNEW={};
+  const SL=(p.extra||[]).map(x=>({photo:x}));const SNEW={};
   const surl=x=>esc(SNEW[x.photo]?SNEW[x.photo].url:(PHOTOS[x.photo]?PHOTOS[x.photo].url:x.photo));
   function drawSL(){
-    $("#sl").innerHTML=SL.map((x,i)=>`<div class="box" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0"><img class="thumb" style="width:90px;height:90px;object-fit:cover;${x.photo?"":"display:none"}" alt="계절 사진 미리보기" src="${x.photo?surl(x):""}">
-    <div><label for="ss${i}">계절</label><select id="ss${i}" data-i="${i}">${SEAS.map(z=>`<option ${x.season===z?"selected":""}>${z}</option>`).join("")}</select></div>
-    <div><label for="sf${i}">사진</label><input type="file" id="sf${i}" data-f="${i}" accept="image/*"></div><button type="button" class="bad" data-r="${i}">삭제</button></div>`).join("");
-    $("#sadd").disabled=SL.length>=3;$("#sadd").textContent=SL.length>=3?"계절 사진은 3장까지입니다":"+ 계절 사진 추가";
-    $("#sl").querySelectorAll("[data-i]").forEach(e=>e.onchange=()=>{SL[+e.dataset.i].season=e.value});
-    $("#sl").querySelectorAll("[data-f]").forEach(e=>e.onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const i=+e.dataset.f;try{const ph=await shrink(f);const id=($("#f_id").value.trim()||"new");const path="photos/seasonal/"+id+"-"+Date.now().toString(36)+i+".jpg";
+    $("#sl").innerHTML=SL.map((x,i)=>`<div class="box" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0"><img class="thumb" style="width:90px;height:90px;object-fit:cover;${x.photo?"":"display:none"}" alt="추가 사진 미리보기" src="${x.photo?surl(x):""}">
+    <div><label for="sf${i}">사진 ${i+1}</label><input type="file" id="sf${i}" data-f="${i}" accept="image/*"></div><button type="button" class="bad" data-r="${i}">삭제</button></div>`).join("");
+    $("#sadd").disabled=SL.length>=3;$("#sadd").textContent=SL.length>=3?"추가 사진은 3장까지입니다":"+ 사진 추가";
+    $("#sl").querySelectorAll("[data-f]").forEach(e=>e.onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const i=+e.dataset.f;try{const ph=await shrink(f);const id=($("#f_id").value.trim()||"new");const path="photos/extra/"+id+"-"+Date.now().toString(36)+i+".jpg";
       if(SL[i].photo&&SNEW[SL[i].photo])delete SNEW[SL[i].photo];SL[i].photo=path;SNEW[path]=ph;drawSL()}catch(x){$("#ee").textContent="사진을 읽지 못했습니다."}});
     $("#sl").querySelectorAll("[data-r]").forEach(e=>e.onclick=()=>{const i=+e.dataset.r;const x=SL.splice(i,1)[0];if(x.photo&&SNEW[x.photo])delete SNEW[x.photo];drawSL()})}
-  $("#sadd").onclick=()=>{if(SL.length<3){SL.push({season:SEAS[0],photo:""});drawSL()}};drawSL();
+  $("#sadd").onclick=()=>{if(SL.length<3){SL.push({photo:""});drawSL()}};drawSL();
   $("#ph").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{newPhoto=await shrink(file);$("#th").src=newPhoto.url}catch(x){$("#ee").textContent="사진을 읽지 못했습니다."}};
   $("#cn").onclick=()=>{$("#ed").innerHTML=""};
   $("#ok").onclick=()=>{
@@ -124,17 +122,17 @@ function edit(){
     q.cat=$("#f_cat").value;q.seasons=[...document.querySelectorAll(".se:checked")].map(x=>x.value);
     q.similar=$("#f_similar").value.split(",").map(x=>x.trim()).filter(Boolean);
     if(newPhoto){q.photo="photos/"+q.id+".jpg"}
-    if(SL.some(x=>!x.photo))er0.push("계절 사진은 사진을 선택하거나 삭제하세요.");
-    q.seasonal=SL.filter(x=>x.photo).map(x=>({season:x.season,photo:x.photo}));if(!q.seasonal.length)delete q.seasonal;
+    if(SL.some(x=>!x.photo))er0.push("추가 사진 칸은 사진을 선택하거나 삭제하세요.");
+    delete q.seasonal;q.extra=SL.filter(x=>x.photo).map(x=>x.photo);if(!q.extra.length)delete q.extra;
     const others=PL.filter((_,i)=>i!==SEL);const er=validatePlant(q,others).concat(er0);
     const bad=q.similar.filter(s=>!others.some(o=>o.id===s)&&s!==q.id);if(bad.length)er.push("없는 ID: "+bad.join(", "));
     if(er.length){$("#ee").textContent=er.join("\n");return}
     if(newPhoto)PHOTOS[q.photo]=newPhoto;
-    Object.entries(SNEW).forEach(([k,v])=>{if(q.seasonal&&q.seasonal.some(x=>x.photo===k))PHOTOS[k]=v});
-    (p.seasonal||[]).forEach(o=>{if(o.photo.startsWith("photos/seasonal/")&&!(q.seasonal||[]).some(x=>x.photo===o.photo))DELPHOTOS.push(o.photo)});
+    Object.entries(SNEW).forEach(([k,v])=>{if((q.extra||[]).includes(k))PHOTOS[k]=v});
+    (p.extra||[]).forEach(o=>{if(o.startsWith("photos/extra/")&&!(q.extra||[]).includes(o))DELPHOTOS.push(o)});
     if(n)PL.push(q);else PL[SEL]=q;DIRTY=true;$("#ed").innerHTML="";main2()};
 }
-function used(){const u=new Set();PL.forEach(p=>{u.add(p.photo);(p.gallery||[]).forEach(g=>u.add(g.photo));(p.seasonal||[]).forEach(g=>u.add(g.photo))});return u}
+function used(){const u=new Set();PL.forEach(p=>{u.add(p.photo);(p.gallery||[]).forEach(g=>u.add(g.photo));(p.extra||[]).forEach(g=>u.add(g))});return u}
 function report(){
   if(!PL.length)return;
   const today=new Date().toISOString().slice(0,10);
