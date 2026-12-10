@@ -648,5 +648,77 @@
   "similar": [
    "cosmos-sulphureus"
   ]
+ },
+ {
+  "id": "aster-yomena",
+  "name": "쑥부쟁이",
+  "sci": "Aster yomena",
+  "type": "여러해살이풀",
+  "emoji": "🌼",
+  "seasons": [
+   "가을"
+  ],
+  "summary": "가을 들길과 풀밭에 연보라색 꽃이 피는 들국화입니다.",
+  "detail": "7~10월에 연보라색 혀꽃과 노란 가운데 꽃이 피는 국화과 식물입니다. 구절초보다 꽃이 연보라색이고 잎이 갈라지지 않습니다.",
+  "tip": "꽃 색이 연보라색인지, 잎이 갈라지지 않았는지 구절초와 비교해 보세요.",
+  "toxic": "",
+  "photo": "photos/aster-yomena.jpg",
+  "cat": "다년생",
+  "family": "국화과",
+  "bloom": "7~10월",
+  "flower": "연보라색",
+  "fruit": "수과, 10~11월",
+  "habitat": "양지~반그늘",
+  "similar": [
+   "chrysanthemum-zawadskii"
+  ]
+ },
+ {
+  "id": "nandina",
+  "name": "남천",
+  "sci": "Nandina domestica",
+  "type": "상록 관목",
+  "emoji": "🌼",
+  "seasons": [
+   "봄",
+   "여름",
+   "가을",
+   "겨울"
+  ],
+  "summary": "가을·겨울에 붉은 열매와 붉게 물든 잎이 아름다운 관목입니다.",
+  "detail": "잎은 깃꼴겹잎이고, 6~7월에 흰 꽃이 핍니다. 가을부터 겨울까지 작은 붉은 열매가 포도송이처럼 달리며 추위에 잎이 붉게 물들기도 합니다.",
+  "tip": "겨울에도 붉은 열매가 달려 있는지 찾아보세요. 열매를 따거나 먹지 마세요.",
+  "toxic": "열매에 독성 성분이 있어 먹으면 안 됩니다.",
+  "photo": "photos/nandina.jpg",
+  "cat": "관목",
+  "family": "매자나무과",
+  "bloom": "6~7월",
+  "flower": "흰색",
+  "fruit": "장과, 10~12월(붉은색)",
+  "habitat": "양지~반그늘",
+  "similar": []
+ },
+ {
+  "id": "daisy",
+  "name": "데이지",
+  "sci": "Bellis perennis",
+  "type": "두해살이~여러해살이풀(화단에서는 한해 화초처럼 심음)",
+  "emoji": "🌼",
+  "seasons": [
+   "봄",
+   "여름"
+  ],
+  "summary": "흰 꽃잎에 노란 가운데 꽃이 핀 작은 국화과 화초입니다.",
+  "detail": "3~6월에 흰색·분홍색 꽃이 피는 작은 화초로, 화단에 한해 화초처럼 많이 심습니다. 비슷한 마거리트와 헷갈리기 쉬워 잎 모양으로 구별합니다.",
+  "tip": "꽃 가운데가 노랗고 둘레 꽃잎이 흰색인지 살펴보세요. 마거리트와 비교해 보세요.",
+  "toxic": "",
+  "photo": "photos/daisy.jpg",
+  "cat": "일년생",
+  "family": "국화과",
+  "bloom": "3~6월",
+  "flower": "흰색",
+  "fruit": "수과",
+  "habitat": "양지",
+  "similar": []
  }
 ]
