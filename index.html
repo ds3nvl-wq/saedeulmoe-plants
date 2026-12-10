@@ -127,6 +127,7 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px;color:var(--sub);font-si
 .guide ul{margin:0 0 10px;padding-left:1.2em}.guide li{margin:0 0 6px}
 .dp{margin:0 0 4px;font-family:var(--ui);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--acc)}
 .step{margin-top:40px}
+.sea{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 14px}.sea figure{margin:0}.sea img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;background:var(--ln)}.sea figcaption{margin-top:6px}
 .step h2{margin:0 0 12px;font-size:20px}
 .mission{background:#EDF3EE;border-left:6px solid var(--pri);padding:14px 16px;border-radius:2px}
 .q-img{display:block;width:100%;max-height:60vh;aspect-ratio:4/3;object-fit:cover;border-radius:2px;margin:0 0 14px}
@@ -138,7 +139,7 @@ footer{max-width:1120px;margin:0 auto;padding:24px 16px;color:var(--sub);font-si
 .pbtn,.chip{font-family:var(--ui)}
 @media print{.top,.tabs,footer,.noprint{display:none!important}body{background:#fff;padding:0}main{padding:0}}
 @media(min-width:768px){
-main{padding-top:56px}.mini{grid-template-columns:repeat(4,1fr)}.go{grid-template-columns:repeat(4,1fr)}.courses{grid-template-columns:repeat(4,1fr)}.banner{flex-direction:row;align-items:center;justify-content:space-between;padding:28px 36px}h1{font-size:44px}h2{font-size:26px;margin-top:80px}
+main{padding-top:56px}.sea{grid-template-columns:repeat(3,1fr);gap:24px}.mini{grid-template-columns:repeat(4,1fr)}.go{grid-template-columns:repeat(4,1fr)}.courses{grid-template-columns:repeat(4,1fr)}.banner{flex-direction:row;align-items:center;justify-content:space-between;padding:28px 36px}h1{font-size:44px}h2{font-size:26px;margin-top:80px}
 .front{margin:-56px calc(50% - 50vw) 0;flex-direction:row;align-items:center;gap:56px;padding:72px max(24px,calc(50vw - 560px)) 72px;min-height:560px}
 .front .cap{flex:1 1 46%}.front h1{font-size:42px}
 .front .ph{flex:1 1 54%;margin:0;border-radius:0;box-shadow:none}
@@ -175,7 +176,7 @@ h1{font-size:44px}
 <nav class="tabs" aria-label="하단 메뉴" id="tabs"></nav>
 <script>
 const NAV=[["#/","처음"],["#/home","오늘"],["#/find","찾기"],["#/book","도감"],["#/season","계절"],["#/annual","일년생"],["#/perennial","다년생"],["#/report","제보"]];
-const SEASONS=["봄","여름","가을","겨울"];const SO=a=>[...a].sort((x,y)=>SEASONS.indexOf(x)-SEASONS.indexOf(y));
+const SEASONS=["봄","여름","가을","겨울"];const SO2=a=>[...a].sort((x,y)=>SEASONS.indexOf(x.season)-SEASONS.indexOf(y.season));const SO=a=>[...a].sort((x,y)=>SEASONS.indexOf(x)-SEASONS.indexOf(y));
 let P=[];const A=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function curSeason(){const m=new Date().getMonth()+1;return m>=3&&m<=5?"봄":m<=8&&m>=6?"여름":m>=9&&m<=11?"가을":"겨울"}
@@ -286,6 +287,7 @@ function plant(id){
   <section class="step"><p class="dp">② 생김새 특징</p><table><tbody><tr><th scope="row">꽃</th><td>${esc(p.flower)}</td></tr><tr><th scope="row">열매</th><td>${esc(p.fruit)}</td></tr><tr><th scope="row">생육환경</th><td>${esc(p.habitat)}</td></tr><tr><th scope="row">과</th><td>${esc(p.family)}</td></tr></tbody></table><p>${esc(p.detail)}</p></section>
   <section class="step"><p class="dp">③ 학생 관찰 미션</p><div class="mission"><b>찾아보세요!</b> ${esc(obs(p))}<br><span style="font-size:15px;color:var(--sub)">잎·꽃·열매의 색과 모양을 그림이나 사진으로 기록해 보세요. <a href="#/sheet">관찰 활동지</a></span></div></section>
   <section class="step"><p class="dp">④ 주의할 점</p><div class="warn" style="margin-top:0"><b>주의</b><br>${safe}<br>식물을 꺾거나 뽑거나 열매를 따지 말고, 입에 넣지 마세요. 알레르기가 있으면 만지기 전에 조심하세요.</div></section></div></div>
+  ${(p.seasonal||[]).length?`<h2>계절별 모습</h2><div class="sea">${SO2(p.seasonal).map(x=>`<figure><img src="${esc(x.photo)}" alt="${esc(p.name)} ${esc(x.season)} 모습" loading="lazy"><figcaption>${tag(x.season)}</figcaption></figure>`).join("")}</div>`:""}
   ${(p.gallery||[]).length?`<h2>주민이 찍은 사진</h2><div class="grid">${p.gallery.map(g=>`<figure style="margin:0"><img src="${esc(g.photo)}" alt="${esc(p.name)} 주민 제보 사진" loading="lazy" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px"><figcaption class="sci" style="font-style:normal;margin-top:6px">${esc(g.by||"주민")}${g.date?" · "+esc(g.date):""}${g.place?" · "+esc(g.place):""}</figcaption></figure>`).join("")}</div>`:""}
   ${sim.length?`<h2>비슷한 식물</h2>${grid(sim)}`:""}`,p.name);
 }

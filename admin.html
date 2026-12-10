@@ -81,7 +81,7 @@ function list(){
 async function del(i){const p=PL[i];
   if(!await ask(`"${p.name}"을(를) 삭제할까요?\n저장하기 전에는 사이트에 반영되지 않습니다.`,"삭제"))return;
   const rm=await ask("사진 파일도 함께 삭제할까요?","사진도 삭제","목록에서만 삭제");
-  if(rm&&p.photo.startsWith("photos/"))DELPHOTOS.push(p.photo);
+  if(rm&&p.photo.startsWith("photos/")){DELPHOTOS.push(p.photo);(p.seasonal||[]).forEach(x=>DELPHOTOS.push(x.photo))}
   PL.splice(i,1);DIRTY=true;SEL=null;$("#ed").innerHTML="";main2()}
 function main2(){const h=$("#app h2");if(h)h.textContent="식물 "+PL.length+"종";list()}
 function edit(){
@@ -91,7 +91,7 @@ function edit(){
   <div class="grid2">
   <div><label for="f_id">ID (영문 소문자·숫자·하이픈, 사진 파일 이름에 쓰임)</label><input type="text" id="f_id" value="${esc(p.id)}" ${n?"":"readonly"}></div>
   ${f("name","이름(국명)")}${f("sci","학명")}${f("type","수형(예: 낙엽 교목)")}
-  <div><label for="f_cat">분류</label><select id="f_cat"><option ${p.cat==="나무"?"selected":""}>나무</option><option ${p.cat==="관목"?"selected":""}>관목</option></select></div>
+  <div><label for="f_cat">분류</label><select id="f_cat">${[...new Set(["나무","관목","다년생","일년생",...PL.map(x=>x.cat),p.cat])].filter(Boolean).map(c=>`<option ${p.cat===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
   ${f("family","과")}${f("bloom","개화시기")}${f("flower","꽃 색")}${f("fruit","열매")}${f("habitat","생육환경")}
   </div>
   <label>볼 수 있는 계절</label><div class="seas">${SEAS.map(s=>`<label><input type="checkbox" class="se" value="${s}" ${p.seasons.includes(s)?"checked":""}>${s}</label>`).join("")}</div>
@@ -99,23 +99,42 @@ function edit(){
   ${f("similar","비슷한 식물 ID (쉼표로 구분)")}
   <label>사진</label><img class="thumb" id="th" alt="현재 사진" src="${esc(PHOTOS[p.photo]?PHOTOS[p.photo].url:p.photo)}">
   <input type="file" id="ph" accept="image/*" style="margin-top:8px"><p class="note">직접 촬영한 사진만 올리세요. 사람 얼굴과 차량 번호판이 보이면 안 됩니다. 긴 변 1000px, 약 1MB 이하로 자동으로 줄입니다.</p>
+  <label style="margin-top:16px">계절별 사진 (최대 3장)</label>
+  <p class="note">같은 식물의 계절 변화를 보여 주는 사진을 계절을 골라 추가합니다. 식물 상세 화면의 "계절별 모습"에 봄→겨울 순서로 나옵니다.</p>
+  <div id="sl"></div><button type="button" id="sadd">+ 계절 사진 추가</button>
   <p class="err" id="ee"></p>
   <button class="pri" id="ok">${n?"추가":"수정 내용 적용"}</button> <button id="cn">닫기</button></div>`;
   let newPhoto=null;
+  const SL=(p.seasonal||[]).map(x=>({...x}));const SNEW={};
+  const surl=x=>esc(SNEW[x.photo]?SNEW[x.photo].url:(PHOTOS[x.photo]?PHOTOS[x.photo].url:x.photo));
+  function drawSL(){
+    $("#sl").innerHTML=SL.map((x,i)=>`<div class="box" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0"><img class="thumb" style="width:90px;height:90px;object-fit:cover;${x.photo?"":"display:none"}" alt="계절 사진 미리보기" src="${x.photo?surl(x):""}">
+    <div><label for="ss${i}">계절</label><select id="ss${i}" data-i="${i}">${SEAS.map(z=>`<option ${x.season===z?"selected":""}>${z}</option>`).join("")}</select></div>
+    <div><label for="sf${i}">사진</label><input type="file" id="sf${i}" data-f="${i}" accept="image/*"></div><button type="button" class="bad" data-r="${i}">삭제</button></div>`).join("");
+    $("#sadd").disabled=SL.length>=3;$("#sadd").textContent=SL.length>=3?"계절 사진은 3장까지입니다":"+ 계절 사진 추가";
+    $("#sl").querySelectorAll("[data-i]").forEach(e=>e.onchange=()=>{SL[+e.dataset.i].season=e.value});
+    $("#sl").querySelectorAll("[data-f]").forEach(e=>e.onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const i=+e.dataset.f;try{const ph=await shrink(f);const id=($("#f_id").value.trim()||"new");const path="photos/seasonal/"+id+"-"+Date.now().toString(36)+i+".jpg";
+      if(SL[i].photo&&SNEW[SL[i].photo])delete SNEW[SL[i].photo];SL[i].photo=path;SNEW[path]=ph;drawSL()}catch(x){$("#ee").textContent="사진을 읽지 못했습니다."}});
+    $("#sl").querySelectorAll("[data-r]").forEach(e=>e.onclick=()=>{const i=+e.dataset.r;const x=SL.splice(i,1)[0];if(x.photo&&SNEW[x.photo])delete SNEW[x.photo];drawSL()})}
+  $("#sadd").onclick=()=>{if(SL.length<3){SL.push({season:SEAS[0],photo:""});drawSL()}};drawSL();
   $("#ph").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{newPhoto=await shrink(file);$("#th").src=newPhoto.url}catch(x){$("#ee").textContent="사진을 읽지 못했습니다."}};
   $("#cn").onclick=()=>{$("#ed").innerHTML=""};
   $("#ok").onclick=()=>{
-    const q={...p};["id","name","sci","type","family","bloom","flower","fruit","habitat","summary","detail","tip","toxic"].forEach(k=>q[k]=$("#f_"+k).value.trim());
+    const er0=[];const q={...p};["id","name","sci","type","family","bloom","flower","fruit","habitat","summary","detail","tip","toxic"].forEach(k=>q[k]=$("#f_"+k).value.trim());
     q.cat=$("#f_cat").value;q.seasons=[...document.querySelectorAll(".se:checked")].map(x=>x.value);
     q.similar=$("#f_similar").value.split(",").map(x=>x.trim()).filter(Boolean);
     if(newPhoto){q.photo="photos/"+q.id+".jpg"}
-    const others=PL.filter((_,i)=>i!==SEL);const er=validatePlant(q,others);
+    if(SL.some(x=>!x.photo))er0.push("계절 사진은 사진을 선택하거나 삭제하세요.");
+    q.seasonal=SL.filter(x=>x.photo).map(x=>({season:x.season,photo:x.photo}));if(!q.seasonal.length)delete q.seasonal;
+    const others=PL.filter((_,i)=>i!==SEL);const er=validatePlant(q,others).concat(er0);
     const bad=q.similar.filter(s=>!others.some(o=>o.id===s)&&s!==q.id);if(bad.length)er.push("없는 ID: "+bad.join(", "));
     if(er.length){$("#ee").textContent=er.join("\n");return}
     if(newPhoto)PHOTOS[q.photo]=newPhoto;
+    Object.entries(SNEW).forEach(([k,v])=>{if(q.seasonal&&q.seasonal.some(x=>x.photo===k))PHOTOS[k]=v});
+    (p.seasonal||[]).forEach(o=>{if(o.photo.startsWith("photos/seasonal/")&&!(q.seasonal||[]).some(x=>x.photo===o.photo))DELPHOTOS.push(o.photo)});
     if(n)PL.push(q);else PL[SEL]=q;DIRTY=true;$("#ed").innerHTML="";main2()};
 }
-function used(){const u=new Set();PL.forEach(p=>{u.add(p.photo);(p.gallery||[]).forEach(g=>u.add(g.photo))});return u}
+function used(){const u=new Set();PL.forEach(p=>{u.add(p.photo);(p.gallery||[]).forEach(g=>u.add(g.photo));(p.seasonal||[]).forEach(g=>u.add(g.photo))});return u}
 function report(){
   if(!PL.length)return;
   const today=new Date().toISOString().slice(0,10);
