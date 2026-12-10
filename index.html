@@ -175,12 +175,12 @@ h1{font-size:44px}
 <nav class="tabs" aria-label="하단 메뉴" id="tabs"></nav>
 <script>
 const NAV=[["#/","처음"],["#/home","오늘"],["#/find","찾기"],["#/book","도감"],["#/season","계절"],["#/annual","일년생"],["#/perennial","다년생"],["#/report","제보"]];
-const SEASONS=["봄","여름","가을","겨울"];
+const SEASONS=["봄","여름","가을","겨울"];const SO=a=>[...a].sort((x,y)=>SEASONS.indexOf(x)-SEASONS.indexOf(y));
 let P=[];const A=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function curSeason(){const m=new Date().getMonth()+1;return m>=3&&m<=5?"봄":m<=8&&m>=6?"여름":m>=9&&m<=11?"가을":"겨울"}
 function tag(s){return `<span class="season s-${s}">${s}</span>`}
-function card(p,i){return `<a class="pc${i===0&&false?" wide":""}" href="#/plant/${p.id}"><img src="${p.photo}" alt="${esc(p.name)} 사진" loading="lazy"><div class="b"><strong>${esc(p.name)}</strong><span class="sci">${esc(p.sci)}</span><div>${p.seasons.map(tag).join("")}</div></div></a>`}
+function card(p,i){return `<a class="pc${i===0&&false?" wide":""}" href="#/plant/${p.id}"><img src="${p.photo}" alt="${esc(p.name)} 사진" loading="lazy"><div class="b"><strong>${esc(p.name)}</strong><span class="sci">${esc(p.sci)}</span><div>${SO(p.seasons).map(tag).join("")}</div></div></a>`}
 function grid(list){
   if(!list.length)return `<p class="empty">조건에 맞는 식물이 없습니다. 조건을 바꿔 보세요.</p>`;
   return `<div class="grid">${list.map((p,i)=>{const w=i%5===0&&list.length>2;return card(p,i).replace('class="pc"',`class="pc${w?" wide":""}"`)}).join("")}</div>`}
@@ -244,7 +244,7 @@ function find(params){
   const q=document.getElementById("q"),c=document.getElementById("c"),s=document.getElementById("s"),f=document.getElementById("f");
   function draw(){
     const k=q.value.trim().toLowerCase(),fc=f.value.trim();
-    const hay=p=>[p.name,p.sci,p.summary,p.detail,p.tip,p.flower,p.fruit,p.bloom,p.family,p.cat,p.type,p.habitat,p.seasons.join(" ")].join(" ").toLowerCase();
+    const hay=p=>[p.name,p.sci,p.summary,p.detail,p.tip,p.flower,p.fruit,p.bloom,p.family,p.cat,p.type,p.habitat,SO(p.seasons).join(" ")].join(" ").toLowerCase();
     const toks=k.split(/\s+/).filter(Boolean);
     const r=P.filter(p=>(!toks.length||toks.every(t=>hay(p).includes(t)))&&(!c.value||p.cat===c.value)&&(!s.value||p.seasons.includes(s.value))&&(!fc||p.flower.includes(fc)));
     document.getElementById("cnt").textContent=r.length+"종";document.getElementById("res").innerHTML=grid(r)}
@@ -281,8 +281,8 @@ function plant(id){
   const safe=p.toxic?esc(p.toxic):"독성 여부는 확인되지 않았습니다.";
   setView(`<p><a href="#/book">← 도감으로</a></p><div class="detail"><div><img class="big" src="${p.photo}" alt="${esc(p.name)} 사진"></div>
   <div><h1>${esc(p.name)}</h1><p class="sci" style="margin:0 0 8px">${esc(p.sci)}</p>
-  <section class="step" style="margin-top:12px"><p class="dp">① 한눈에 보는 요약</p><div>${p.seasons.map(tag).join("")}</div><p>${esc(p.summary)}</p>
-  <table><tbody><tr><th scope="row">분류</th><td>${esc(p.cat)} · ${esc(p.type)}</td></tr><tr><th scope="row">볼 수 있는 때</th><td>${p.seasons.join(" · ")}</td></tr><tr><th scope="row">개화시기</th><td>${esc(p.bloom)}</td></tr></tbody></table></section>
+  <section class="step" style="margin-top:12px"><p class="dp">① 한눈에 보는 요약</p><div>${SO(p.seasons).map(tag).join("")}</div><p>${esc(p.summary)}</p>
+  <table><tbody><tr><th scope="row">분류</th><td>${esc(p.cat)} · ${esc(p.type)}</td></tr><tr><th scope="row">볼 수 있는 때</th><td>${SO(p.seasons).join(" · ")}</td></tr><tr><th scope="row">개화시기</th><td>${esc(p.bloom)}</td></tr></tbody></table></section>
   <section class="step"><p class="dp">② 생김새 특징</p><table><tbody><tr><th scope="row">꽃</th><td>${esc(p.flower)}</td></tr><tr><th scope="row">열매</th><td>${esc(p.fruit)}</td></tr><tr><th scope="row">생육환경</th><td>${esc(p.habitat)}</td></tr><tr><th scope="row">과</th><td>${esc(p.family)}</td></tr></tbody></table><p>${esc(p.detail)}</p></section>
   <section class="step"><p class="dp">③ 학생 관찰 미션</p><div class="mission"><b>찾아보세요!</b> ${esc(obs(p))}<br><span style="font-size:15px;color:var(--sub)">잎·꽃·열매의 색과 모양을 그림이나 사진으로 기록해 보세요. <a href="#/sheet">관찰 활동지</a></span></div></section>
   <section class="step"><p class="dp">④ 주의할 점</p><div class="warn" style="margin-top:0"><b>주의</b><br>${safe}<br>식물을 꺾거나 뽑거나 열매를 따지 말고, 입에 넣지 마세요. 알레르기가 있으면 만지기 전에 조심하세요.</div></section></div></div>
@@ -298,7 +298,7 @@ function quiz(params){
     if(lv==="쉬움"){const opts=[p,...[...P].filter(x=>x.id!==p.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
       return {img:p.photo,q:"이 식물의 이름은 무엇일까요?",opts:opts.map(o=>o.name),ans:p.name,exp:`${p.name} · ${p.summary}`}}
     const sea=SEASONS[Math.floor(Math.random()*4)],yes=p.seasons.includes(sea);
-    return {img:p.photo,q:`${p.name}은(는) ${sea}에 볼 수 있다. 맞을까요?`,opts:["O","X"],ans:yes?"O":"X",exp:`${p.name}: ${p.seasons.join("·")}에 볼 수 있어요.`}}
+    return {img:p.photo,q:`${p.name}은(는) ${sea}에 볼 수 있다. 맞을까요?`,opts:["O","X"],ans:yes?"O":"X",exp:`${p.name}: ${SO(p.seasons).join("·")}에 볼 수 있어요.`}}
   function draw(){
     if(i>=pool.length){setView(`<h1>퀴즈 결과</h1><p style="font-size:28px;font-family:var(--serif)">${pool.length}문제 중 ${score}문제 맞혔어요!</p><p><a class="btn-acc" href="#/quiz?l=${encodeURIComponent(lv)}">다시 풀기</a> <a class="btn-acc o" href="#/book">도감 보기</a></p>`,"퀴즈");return}
     const q=qOf(pool[i]);
